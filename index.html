@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leapath — The structured leap from education to employability</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Leapath brand palette (per Brand Guidelines v1.0) */
+  --lp-deep:#2D0F6F;       /* Deep Purple — primary */
+  --lp-mid:#5B2D9E;        /* Mid Purple — interactive */
+  --lp-light:#9B7FD4;      /* Light Purple — accents */
+  --lp-lavender:#C4AFF0;   /* Lavender — soft accent */
+  --lp-darkbg:#1A0845;     /* Dark surface */
+  --lp-tint:#F4F0FB;       /* Light surface tint (derived from lavender) */
+  --lp-tint-bd:#DCCFF3;    /* Border on tint */
+
+  /* Neutral system */
+  --ink:#1A0845;--ink2:#241357;--ink3:#3A2A6B;
+  --muted:#6B6486;--subtle:#9A93B0;--border:#E5E0F0;--surface:#FAF8FD;--white:#FFFFFF;
+
+  /* Brand-aligned primary (maps to Leapath deep purple) */
+  --brand:var(--lp-deep);--brand-d:#1F0A52;--brand-lt:var(--lp-tint);--brand-bd:var(--lp-tint-bd);
+
+  /* Secondary brand accent (mid purple — used for blue-equivalent affordances) */
+  --blue:var(--lp-mid);--blue-d:#43227A;--blue-lt:#EFE9F8;--blue-bd:#CFBEEA;
+
+  /* Semantic status colors — kept per international UI conventions for clarity */
+  --ok:#0E9F6E;--ok-d:#057857;--ok-lt:#ECFDF5;--ok-bd:#A7F3D0;
+  --amber:#D97706;--amber-lt:#FFFBEB;--amber-bd:#FDE68A;
+  --red:#DC2626;--red-d:#B91C1C;--red-lt:#FEF2F2;--red-bd:#FECACA;
+
+  /* Tertiary accent (light purple for variety) */
+  --purple:var(--lp-light);--purple-lt:#F1ECFA;--purple-bd:#D9CBEF;
+
+  --r:8px;--rl:14px;--rx:20px;
+  --sh:0 1px 3px rgba(45,15,111,.06),0 1px 2px rgba(45,15,111,.04);
+  --sh-md:0 4px 16px rgba(45,15,111,.08),0 2px 6px rgba(45,15,111,.04);
+
+  /* Brand gradient (per guidelines: deep → light, left to right) */
+  --lp-gradient:linear-gradient(90deg,#2D0F6F 0%,#5B2D9E 50%,#9B7FD4 100%);
+  --lp-gradient-dark:linear-gradient(135deg,#1A0845 0%,#2D0F6F 60%,#43227A 100%);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Nunito','Varela Round','Quicksand',system-ui,sans-serif;font-size:14px;color:var(--ink);background:var(--surface);line-height:1.5;-webkit-font-smoothing:antialiased}
+
+.shell{display:flex;height:100vh;overflow:hidden}
+.sidebar{width:236px;flex-shrink:0;background:var(--lp-darkbg);display:flex;flex-direction:column;overflow-y:auto;border-right:1px solid rgba(196,175,240,.08)}
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.topbar{height:60px;background:var(--white);border-bottom:1px solid var(--border);padding:0 24px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.content{flex:1;overflow-y:auto;padding:24px}
+
+.sb-logo{padding:18px 18px 14px;border-bottom:1px solid rgba(196,175,240,.1)}
+.sb-logo-mark{display:block;height:28px;margin-bottom:6px}
+.sb-logo-mark svg{height:100%;width:auto;display:block}
+.sb-tag{font-size:9px;color:rgba(196,175,240,.55);margin-top:2px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.sb-persona{padding:10px 12px;margin:12px 12px 0;background:rgba(196,175,240,.06);border-radius:var(--r);border:1px solid rgba(196,175,240,.12)}
+.sb-persona-label{font-size:9px;color:rgba(196,175,240,.55);text-transform:uppercase;letter-spacing:.12em;margin-bottom:5px;font-weight:700}
+.sb-persona select{width:100%;background:transparent;border:none;color:#fff;font-size:13px;font-family:'Nunito',sans-serif;cursor:pointer;outline:none;font-weight:500}
+.sb-persona select option{background:var(--lp-darkbg)}
+.sb-section{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(196,175,240,.4);padding:16px 18px 4px}
+.sb-item{display:flex;align-items:center;gap:9px;padding:8px 18px;cursor:pointer;color:rgba(255,255,255,.65);font-size:13px;transition:all .12s;border-left:2px solid transparent;user-select:none;font-weight:500}
+.sb-item:hover{background:rgba(196,175,240,.08);color:#fff}
+.sb-item.active{background:rgba(155,127,212,.18);color:var(--lp-lavender);border-left-color:var(--lp-light);font-weight:600}
+.sb-icon{font-size:14px;width:16px;text-align:center}
+.sb-footer{margin-top:auto;padding:14px 18px;border-top:1px solid rgba(196,175,240,.1);font-size:10px;color:rgba(196,175,240,.4);line-height:1.5}
+
+.tb-title{font-size:16px;font-weight:700;color:var(--ink);letter-spacing:-.2px}
+.tb-right{display:flex;align-items:center;gap:10px}
+.tb-name{font-size:12px;font-weight:600;color:var(--ink3);text-align:right}
+.tb-role{font-size:11px;color:var(--muted)}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--lp-tint);color:var(--lp-deep);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:2px solid var(--lp-tint-bd)}
+
+.card{background:var(--white);border:1px solid var(--border);border-radius:var(--rl);padding:22px;box-shadow:var(--sh);margin-bottom:16px}
+.card:last-child{margin-bottom:0}
+.card-title{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:3px;letter-spacing:-.1px}
+.card-desc{font-size:12px;color:var(--muted);margin-bottom:16px;line-height:1.5}
+
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+
+.mc{background:var(--white);border:1px solid var(--border);border-radius:var(--rl);padding:18px;box-shadow:var(--sh)}
+.mc-label{font-size:11px;font-weight:700;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em}
+.mc-value{font-size:30px;font-weight:800;color:var(--ink);line-height:1;letter-spacing:-.5px}
+.mc-sub{font-size:11px;color:var(--subtle);margin-top:5px}
+
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;letter-spacing:.01em}
+.badge-ready{background:var(--ok-lt);color:var(--ok-d);border:1px solid var(--ok-bd)}
+.badge-improving{background:var(--amber-lt);color:#92400E;border:1px solid var(--amber-bd)}
+.badge-not-ready{background:var(--red-lt);color:var(--red-d);border:1px solid var(--red-bd)}
+.badge-blue{background:var(--blue-lt);color:var(--blue-d);border:1px solid var(--blue-bd)}
+.badge-purple{background:var(--purple-lt);color:#5B21B6;border:1px solid var(--purple-bd)}
+.badge-brand{background:var(--lp-tint);color:var(--lp-deep);border:1px solid var(--lp-tint-bd)}
+.badge-gray{background:var(--surface);color:var(--muted);border:1px solid var(--border)}
+
+button,a.btn{cursor:pointer;border-radius:var(--r);font-size:13px;font-weight:600;transition:all .15s;border:none;display:inline-flex;align-items:center;gap:6px;font-family:'Nunito',sans-serif;text-decoration:none;letter-spacing:.01em}
+.btn-primary{background:var(--lp-deep);color:#fff;padding:9px 20px;box-shadow:0 1px 2px rgba(45,15,111,.18)}
+.btn-primary:hover{background:#1F0A52;box-shadow:0 2px 6px rgba(45,15,111,.28)}
+.btn-primary:active{transform:scale(.98)}
+.btn-grad{background:var(--lp-gradient);color:#fff;padding:9px 20px;box-shadow:0 2px 8px rgba(45,15,111,.22)}
+.btn-grad:hover{box-shadow:0 4px 14px rgba(45,15,111,.32);transform:translateY(-1px)}
+.btn-grad:active{transform:scale(.98)}
+.btn-blue{background:var(--lp-mid);color:#fff;padding:9px 20px}
+.btn-blue:hover{background:#43227A}
+.btn-red{background:var(--red);color:#fff;padding:9px 20px}
+.btn-red:hover{background:var(--red-d)}
+.btn-outline{background:var(--white);color:var(--ink3);padding:8px 16px;border:1px solid var(--border);font-weight:600}
+.btn-outline:hover{background:var(--surface);border-color:var(--lp-light);color:var(--lp-deep)}
+.btn-ghost{background:transparent;color:var(--muted);padding:7px 12px}
+.btn-ghost:hover{background:var(--surface);color:var(--ink)}
+.btn-sm{padding:6px 13px;font-size:12px}
+.btn-xs{padding:4px 9px;font-size:11px}
+.btn-lg{padding:13px 28px;font-size:15px;font-weight:700}
+.btn-full{width:100%;justify-content:center}
+
+.form-group{margin-bottom:14px}
+.form-label{display:block;font-size:12px;font-weight:600;color:var(--ink3);margin-bottom:5px}
+input[type=text],input[type=email],input[type=password],input[type=url],input[type=number],textarea,select.form-select{width:100%;border:1px solid var(--border);border-radius:var(--r);padding:9px 12px;font-size:13px;color:var(--ink);background:var(--white);outline:none;transition:border-color .15s,box-shadow .15s;font-family:'Nunito',sans-serif}
+input:focus,textarea:focus,select.form-select:focus{border-color:var(--lp-mid);box-shadow:0 0 0 3px rgba(91,45,158,.12)}
+textarea{resize:vertical;min-height:68px}
+select.form-select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%236B6486' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px}
+
+.prog-track{background:var(--border);border-radius:999px;overflow:hidden}
+.prog-fill{height:100%;border-radius:999px;transition:width .5s ease}
+.prog-sm{height:5px}.prog-md{height:8px}.prog-lg{height:11px}
+
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{text-align:left;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:9px 14px;border-bottom:1px solid var(--border);background:var(--surface)}
+.tbl td{padding:11px 14px;font-size:13px;border-bottom:1px solid rgba(229,224,240,.6);color:var(--ink3);vertical-align:middle}
+.tbl tbody tr:hover{background:var(--lp-tint);cursor:pointer}
+.tbl tbody tr:last-child td{border-bottom:none}
+
+.info{border-radius:var(--r);padding:11px 14px;font-size:12px;line-height:1.6;margin-bottom:14px}
+.info-green{background:var(--ok-lt);color:#065F46;border-left:3px solid var(--ok)}
+.info-blue{background:var(--lp-tint);color:var(--lp-deep);border-left:3px solid var(--lp-mid)}
+.info-amber{background:var(--amber-lt);color:#78350F;border-left:3px solid var(--amber)}
+.info-red{background:var(--red-lt);color:#7F1D1D;border-left:3px solid var(--red)}
+
+.tag{display:inline-flex;align-items:center;gap:4px;border-radius:6px;padding:3px 9px;font-size:11px;margin:2px;border:1px solid;font-weight:600}
+.tag-def{background:var(--surface);border-color:var(--border);color:var(--ink3)}
+.tag-ok{background:var(--ok-lt);border-color:var(--ok-bd);color:var(--ok-d)}
+.tag-gap{background:var(--red-lt);border-color:var(--red-bd);color:var(--red-d)}
+.tag-brand{background:var(--lp-tint);border-color:var(--lp-tint-bd);color:var(--lp-deep)}
+
+.q-opt{border:2px solid var(--border);border-radius:var(--rl);padding:14px 16px;margin-bottom:10px;cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:12px;background:var(--white)}
+.q-opt:hover{border-color:var(--lp-light);background:var(--lp-tint)}
+.q-opt.sel{border-color:var(--lp-mid);background:var(--lp-tint);box-shadow:0 0 0 3px rgba(91,45,158,.08)}
+.q-radio{width:18px;height:18px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s}
+.q-opt.sel .q-radio{background:var(--lp-deep);border-color:var(--lp-deep)}
+.q-radio-dot{width:7px;height:7px;border-radius:50%;background:#fff}
+.q-text{font-size:14px;color:var(--ink3);font-weight:600}
+
+.role-card{border:1px solid var(--border);border-radius:var(--rl);padding:14px;margin-bottom:10px;cursor:pointer;transition:all .15s;background:var(--white)}
+.role-card:hover{border-color:var(--lp-light);box-shadow:var(--sh-md)}
+.role-card.open{border-color:var(--lp-mid);background:var(--lp-tint)}
+
+.kanban{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px}
+.kol{flex-shrink:0;width:194px}
+.kol-head{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}
+.kol-count{background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:1px 7px;font-size:11px;color:var(--muted);font-weight:700}
+.k-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:12px;margin-bottom:8px;box-shadow:var(--sh)}
+.k-name{font-size:13px;font-weight:700;color:var(--ink)}
+
+.lp-step{border:1px solid var(--border);border-radius:var(--rl);padding:16px;margin-bottom:10px;transition:all .15s;background:var(--white)}
+.lp-step.done{border-color:var(--ok-bd);background:var(--ok-lt)}
+.lp-step.locked{opacity:.5}
+.lp-connector{width:2px;height:20px;background:var(--border);margin:0 auto}
+
+.vq-card{border:1px solid var(--border);border-radius:var(--rl);padding:18px;margin-bottom:12px;background:var(--white)}
+
+.roi-box{background:var(--lp-gradient-dark);border-radius:var(--rl);padding:22px 24px;color:#fff;margin-bottom:16px;box-shadow:0 4px 20px rgba(45,15,111,.18)}
+.roi-title{font-size:10px;font-weight:700;color:rgba(196,175,240,.7);text-transform:uppercase;letter-spacing:.12em;margin-bottom:12px}
+
+.toast{position:fixed;bottom:22px;right:22px;background:var(--lp-darkbg);color:#fff;padding:12px 18px;border-radius:var(--rl);font-size:13px;font-weight:600;z-index:9999;transform:translateY(80px);opacity:0;transition:all .3s;max-width:340px;border-left:3px solid var(--lp-light);box-shadow:0 8px 24px rgba(45,15,111,.32)}
+.toast.show{transform:translateY(0);opacity:1}
+
+.pb-wrap{display:flex;background:var(--white);border:1px solid var(--border);border-radius:var(--rl);overflow:hidden;min-height:480px}
+.pb-nav{width:204px;flex-shrink:0;border-right:1px solid var(--border);background:var(--surface);padding:16px 0}
+.pb-step{display:flex;align-items:center;gap:9px;padding:9px 18px;cursor:pointer;font-size:13px;color:var(--muted);transition:all .12s;font-weight:500}
+.pb-step:hover{background:var(--lp-tint);color:var(--ink)}
+.pb-step.active{background:var(--lp-tint);color:var(--lp-deep);font-weight:700;border-right:2px solid var(--lp-mid)}
+.pb-step.done{color:var(--ok-d)}
+.pb-step-icon{width:20px;height:20px;border-radius:50%;border:2px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:9px;flex-shrink:0;font-weight:700}
+.pb-body{flex:1;padding:24px}
+
+.bench-hero{background:var(--lp-gradient-dark);color:#fff;border-radius:var(--rx);padding:28px;margin-bottom:16px;box-shadow:0 4px 20px rgba(45,15,111,.18)}
+
+.demo-card{border:2px solid var(--border);border-radius:var(--rl);padding:18px;cursor:pointer;transition:all .15s;text-align:left;background:var(--white);width:100%;font-family:'Nunito',sans-serif}
+.demo-card:hover{border-color:var(--lp-mid);background:var(--lp-tint);transform:translateY(-1px);box-shadow:var(--sh-md)}
+
+.flex{display:flex}.items-center{align-items:center}.items-start{align-items:flex-start}
+.justify-between{justify-content:space-between}.gap-2{gap:8px}.gap-3{gap:12px}.gap-4{gap:16px}
+.mt-1{margin-top:4px}.mt-2{margin-top:8px}.mt-3{margin-top:12px}.mt-4{margin-top:16px}
+.mb-1{margin-bottom:4px}.mb-2{margin-bottom:8px}.mb-3{margin-bottom:12px}.mb-4{margin-bottom:16px}
+.w-full{width:100%}.hidden{display:none!important}
+.text-xs{font-size:11px}.text-sm{font-size:12px}.text-lg{font-size:16px}
+.font-600{font-weight:600}.font-700{font-weight:700}.font-800{font-weight:800}
+.text-muted{color:var(--muted)}.text-green{color:var(--ok-d)}.text-red{color:var(--red-d)}.text-blue{color:var(--lp-mid)}.text-brand{color:var(--lp-deep)}
+.text-center{text-align:center}.text-right{text-align:right}
+.border-b{border-bottom:1px solid var(--border)}
+.divider{height:1px;background:var(--border);margin:16px 0}
+.mono{font-family:'JetBrains Mono','DM Mono',monospace}
+.brand-grad-text{background:var(--lp-gradient);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<div class="sidebar">
+  <div class="sb-logo">
+    <div class="sb-logo-mark" aria-label="Leapath">
+      <svg viewBox="0 0 200 44" xmlns="http://www.w3.org/2000/svg" role="img">
+        <defs>
+          <linearGradient id="lpGradSide" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#C4AFF0"/>
+            <stop offset="55%" stop-color="#9B7FD4"/>
+            <stop offset="100%" stop-color="#5B2D9E"/>
+          </linearGradient>
+        </defs>
+        <text x="0" y="34" font-family="Nunito,Varela Round,sans-serif" font-weight="800" font-size="38" letter-spacing="-1.5" fill="url(#lpGradSide)">Leapath.</text>
+      </svg>
+    </div>
+    <div class="sb-tag">Powering Every Placement Path</div>
+  </div>
+  <div class="sb-persona">
+    <div class="sb-persona-label">Viewing as</div>
+    <select id="modeSelect" onchange="switchMode(this.value)">
+      <option value="student">🎓  Student — Arjun Mehta</option>
+      <option value="tpo">🧑‍💼  TPO — Dr. Priya Sharma</option>
+      <option value="employer">🏢  Employer — Infosys</option>
+    </select>
+  </div>
+  <div id="navContainer"></div>
+  <div class="sb-footer">Leapath v5 · Demo Prototype · May 2026</div>
+</div>
+
+<div class="main">
+  <div class="topbar">
+    <div class="tb-title" id="pageTitle">Dashboard</div>
+    <div class="tb-right">
+      <div>
+        <div class="tb-name" id="uName">Arjun Mehta</div>
+        <div class="tb-role" id="uRole">CSE · Final Year · Demo University</div>
+      </div>
+      <div class="avatar" id="uAvatar">AM</div>
+    </div>
+  </div>
+  <div class="content" id="pageContent"></div>
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── PREVENT SYNTAX: no nested template literals ──────────────────
+// All .map() calls inside HTML strings use string concatenation (+)
+// and array.join('') — never backtick inside backtick.
+
+// ══ DATA ═════════════════════════════════════════════════════════
+
+var PERSONAS = {
+  student:  { name:'Arjun Mehta',       role:'CSE · Final Year · Demo University',  av:'AM' },
+  tpo:      { name:'Dr. Priya Sharma',  role:'Training & Placement Officer',          av:'PS' },
+  employer: { name:'Kiran Rao',          role:'Infosys · Campus Hiring Lead',          av:'KR' }
+};
+
+var NAVS = {
+  student: [
+    {id:'s_dashboard',  icon:'⬡', label:'Dashboard',     g:'Overview'},
+    {id:'s_assessment', icon:'◎', label:'Assessment',     g:''},
+    {id:'s_profile',    icon:'◷', label:'My Profile',     g:''},
+    {id:'s_evidence',   icon:'⊛', label:'Evidence',       g:''},
+    {id:'s_learning',   icon:'◈', label:'Learning Path',  g:''},
+    {id:'s_public',     icon:'⬜', label:'Public Profile', g:'Share'}
+  ],
+  tpo: [
+    {id:'t_dashboard',  icon:'⬡', label:'Dashboard',       g:'Overview'},
+    {id:'t_students',   icon:'◉', label:'All Students',     g:''},
+    {id:'t_gaps',       icon:'◎', label:'Skill Gaps',       g:'Intelligence'},
+    {id:'t_atrisk',     icon:'⚠', label:'At-Risk Panel',   g:''},
+    {id:'t_verify',     icon:'◷', label:'Verify Evidence',  g:'Actions'},
+    {id:'t_benchmark',  icon:'◈', label:'Benchmark',        g:'Analytics'},
+    {id:'t_reports',    icon:'⬜', label:'Reports',          g:''}
+  ],
+  employer: [
+    {id:'e_dashboard',  icon:'⬡', label:'Dashboard',       g:'Overview'},
+    {id:'e_candidates', icon:'◉', label:'Find Candidates',  g:'Talent'},
+    {id:'e_pipeline',   icon:'◎', label:'Hiring Pipeline',  g:''},
+    {id:'e_jobs',       icon:'⊛', label:'Job Postings',     g:''}
+  ]
+};
+
+var TITLES = {
+  login:'Welcome to Leapath',
+  s_dashboard:'My Dashboard', s_assessment:'Placement Assessment',
+  s_profile:'My Profile', s_evidence:'Evidence & Verification',
+  s_learning:'Learning Path', s_public:'My Public Profile',
+  t_dashboard:'TPO Dashboard', t_students:'All Students',
+  t_gaps:'Skill Gap Intelligence', t_atrisk:'At-Risk Panel',
+  t_verify:'Verification Queue', t_benchmark:'College Benchmark', t_reports:'Analytics & Reports',
+  e_dashboard:'Employer Dashboard', e_candidates:'Find Candidates',
+  e_pipeline:'Hiring Pipeline', e_jobs:'Job Postings'
+};
+
+var S = {
+  name:'Arjun Mehta', dept:'Computer Science & Engineering',
+  role:'Software Engineer', score:72, status:'improving', completion:74, verified:true,
+  probPct:68, riskLevel:'Medium',
+  action:'Complete System Design course to unlock top-tier roles',
+  skills:[
+    {name:'Data Structures & Algorithms', score:75, required:70, ok:true},
+    {name:'Python',                        score:70, required:65, ok:true},
+    {name:'SQL',                           score:65, required:75, ok:false},
+    {name:'APIs & Web Services',           score:60, required:80, ok:false},
+    {name:'Git & Version Control',         score:72, required:60, ok:true},
+    {name:'Object-Oriented Programming',   score:68, required:70, ok:false},
+    {name:'System Design',                 score:48, required:80, ok:false},
+    {name:'Problem Solving',               score:74, required:65, ok:true},
+    {name:'Verbal Communication',          score:55, required:65, ok:false}
+  ],
+  topRoles:[
+    {name:'Software Engineer',    score:72, demand:94, gaps:2},
+    {name:'Full Stack Developer', score:65, demand:95, gaps:3},
+    {name:'Backend Developer',    score:68, demand:88, gaps:3},
+    {name:'Data Analyst',         score:58, demand:93, gaps:4},
+    {name:'DevOps Engineer',      score:44, demand:86, gaps:5}
+  ],
+  gaps:[
+    {skill:'System Design',       gap:32, priority:'critical'},
+    {skill:'APIs & Web Services', gap:20, priority:'critical'},
+    {skill:'SQL',                 gap:10, priority:'moderate'},
+    {skill:'OOP',                 gap:2,  priority:'minor'},
+    {skill:'Communication',       gap:10, priority:'moderate'}
+  ],
+  projects:[
+    {title:'StudySync — Peer Learning App',       tech:'Node.js · React · PostgreSQL', link:'github.com/arjun/studysync',    verified:true},
+    {title:'LeetCode Companion Chrome Extension', tech:'JavaScript · Chrome APIs',      link:'github.com/arjun/lc-companion', verified:false}
+  ],
+  certs:['AWS Cloud Practitioner (in progress)','DSA with Python — 450+ problems solved'],
+  evidence:[
+    {title:'Python Basics — Coursera',     type:'Certificate', status:'approved'},
+    {title:'GitHub Portfolio (2 projects)',type:'Project',     status:'approved'},
+    {title:'AWS Practitioner Prep Course', type:'Certificate', status:'pending'}
+  ],
+  learning:[
+    {title:'System Design for Interviews', provider:'Educative', hrs:12, done:false, locked:false,  skill:'System Design'},
+    {title:'REST API Design Masterclass',  provider:'Udemy',     hrs:8,  done:false, locked:true,   skill:'APIs'},
+    {title:'PostgreSQL Bootcamp',          provider:'Udemy',     hrs:6,  done:false, locked:true,   skill:'SQL'}
+  ],
+  weeklyScores:[48,55,61,65,69,72]
+};
+
+var BATCH = [
+  {name:'Rahul Sharma',  dept:'CSE', role:'Data Analyst',       score:92, status:'ready',     verified:true,  completion:96, prob:.91, risk:'Low',    action:null,                                         skills:['SQL','Python','Power BI'],           lastActive:'Today'},
+  {name:'Divya Rao',     dept:'CSE', role:'Software Engineer',   score:84, status:'ready',     verified:true,  completion:90, prob:.82, risk:'Low',    action:null,                                         skills:['JavaScript','React','Node.js'],      lastActive:'Today'},
+  {name:'Lakshmi Venkat',dept:'AI',  role:'AI/ML Engineer',      score:86, status:'ready',     verified:true,  completion:91, prob:.84, risk:'Low',    action:null,                                         skills:['Python','ML','Deep Learning'],       lastActive:'Yesterday'},
+  {name:'Kiran Joshi',   dept:'MBA', role:'Financial Analyst',   score:81, status:'ready',     verified:true,  completion:85, prob:.79, risk:'Low',    action:null,                                         skills:['Excel','Finance','DCF'],             lastActive:'2 days ago'},
+  {name:'Priya Nair',    dept:'MBA', role:'Marketing Manager',   score:89, status:'ready',     verified:true,  completion:88, prob:.87, risk:'Low',    action:null,                                         skills:['Digital Mktg','GA4','SEO'],          lastActive:'Yesterday'},
+  {name:'Ananya Pillai', dept:'IT',  role:'UI/UX Designer',      score:79, status:'ready',     verified:true,  completion:82, prob:.76, risk:'Low',    action:null,                                         skills:['Figma','UX Research'],               lastActive:'3 days ago'},
+  {name:'Arjun Mehta',   dept:'CSE', role:'Software Engineer',   score:72, status:'improving', verified:true,  completion:74, prob:.68, risk:'Medium', action:'Close System Design gap',                    skills:['Python','DSA','Git'],                lastActive:'Today'},
+  {name:'Rohit Desai',   dept:'MBA', role:'HR Generalist',       score:70, status:'improving', verified:false, completion:68, prob:.65, risk:'Medium', action:'Complete profile & add evidence',             skills:['HR Analytics','Excel'],              lastActive:'4 days ago'},
+  {name:'Sneha Patel',   dept:'ECE', role:'Data Analyst',        score:61, status:'improving', verified:false, completion:60, prob:.54, risk:'Medium', action:'Complete SQL course',                         skills:['Python','Excel'],                    lastActive:'5 days ago'},
+  {name:'Arun Kumar',    dept:'CSE', role:'Data Scientist',      score:77, status:'ready',     verified:true,  completion:83, prob:.74, risk:'Low',    action:null,                                         skills:['Python','ML','Statistics'],          lastActive:'2 days ago'},
+  {name:'Vikram Singh',  dept:'Mech',role:'Mechanical Engineer', score:28, status:'not-ready', verified:false, completion:18, prob:.12, risk:'High',   action:'Start CAD & Thermodynamics course immediately',skills:['AutoCAD (Beginner)'],               lastActive:'12 days ago'},
+  {name:'Meena Reddy',   dept:'ECE', role:'Software Engineer',   score:33, status:'not-ready', verified:false, completion:30, prob:.18, risk:'High',   action:'Start Python fundamentals immediately',       skills:['Python (Beginner)'],                 lastActive:'8 days ago'}
+];
+
+var COHORT_GAPS = [
+  {skill:'System Design',        affected:62, critical:38, avgGap:32, priority:'critical', layer:'TECHNICAL'},
+  {skill:'SQL & Databases',      affected:54, critical:26, avgGap:25, priority:'critical', layer:'TOOLS'},
+  {skill:'API Design & REST',    affected:48, critical:22, avgGap:28, priority:'critical', layer:'TECHNICAL'},
+  {skill:'Cloud Platforms',      affected:71, critical:18, avgGap:18, priority:'moderate', layer:'TOOLS'},
+  {skill:'Communication Skills', affected:58, critical:12, avgGap:15, priority:'moderate', layer:'BEHAVIORAL'},
+  {skill:'Data Visualisation',   affected:44, critical:8,  avgGap:20, priority:'moderate', layer:'TOOLS'},
+  {skill:'Financial Modelling',  affected:82, critical:32, avgGap:35, priority:'critical', layer:'DOMAIN'},
+  {skill:'Machine Learning',     affected:66, critical:14, avgGap:22, priority:'moderate', layer:'TECHNICAL'}
+];
+
+var AQ = {
+  'Software Engineer':[
+    {q:'Rate your confidence with Data Structures & Algorithms', opts:['Beginner — I know the basics','Intermediate — I solve medium problems','Advanced — I tackle hard problems regularly'], skill:'DSA'},
+    {q:'How comfortable are you with system design concepts?',   opts:['Not comfortable yet','Somewhat comfortable — know the concepts','Very comfortable — I design scalable systems'],  skill:'System Design'},
+    {q:'How confident are you with SQL and databases?',          opts:['Basic SELECT queries only','Joins, GROUP BY, aggregations','Complex queries, subqueries, optimisation'],          skill:'SQL'},
+    {q:'Rate your proficiency in your primary programming language', opts:['Beginner — still learning syntax','Intermediate — I build functional programs','Advanced — production-ready code'], skill:'Python'},
+    {q:'How comfortable building or consuming REST APIs?',       opts:['Not worked with APIs yet','Use REST APIs with some guidance','Design and build APIs independently'],               skill:'APIs'},
+    {q:'Do you have hands-on project experience?',               opts:['No projects yet','1–2 small personal projects','3+ projects, some public on GitHub'],                             skill:'Projects'},
+    {q:'How do you rate your communication skills?',             opts:['Need significant improvement','Average — adequate for most settings','Strong — I express complex ideas clearly'],  skill:'Communication'}
+  ],
+  'Data Analyst':[
+    {q:'Rate your SQL proficiency for data querying',            opts:['Basic SELECT only','Joins, GROUP BY, aggregations','Complex queries, window functions, CTEs'],   skill:'SQL'},
+    {q:'How comfortable are you in Python for data analysis?',   opts:['Beginner — basic syntax','Intermediate — pandas, numpy','Advanced — full pipelines'],            skill:'Python'},
+    {q:'Can you build data dashboards independently?',           opts:['No experience','Excel or basic matplotlib','Tableau, Power BI, or advanced Python'],             skill:'Visualisation'},
+    {q:'How strong is your statistics foundation?',              opts:['Descriptive stats only','Probability, hypothesis testing','Advanced: regression, A/B testing'],  skill:'Statistics'},
+    {q:'Rate your Excel / Google Sheets proficiency',            opts:['Basic formulas','Pivot tables, VLOOKUP, charts','Power Query, complex formulas, automation'],    skill:'Excel'},
+    {q:'How do you approach open-ended data problems?',          opts:['Unsure where to start','Can frame questions with guidance','I independently identify insights'],   skill:'Analytics Thinking'},
+    {q:'Can you present insights to non-technical audiences?',   opts:['I struggle to simplify','Can do it with preparation','Natural — I make data compelling'],        skill:'Communication'}
+  ],
+  'Marketing Manager':[
+    {q:'Rate your knowledge of digital marketing channels',      opts:['Beginner','Know SEO, Social, Email basics','I run campaigns independently'],                     skill:'Digital Marketing'},
+    {q:'How comfortable with analytics tools like GA4?',         opts:['Never used them','Basic reporting','In-depth analysis, A/B testing'],                           skill:'Analytics'},
+    {q:'How strong are your copywriting skills?',                opts:['Need improvement','Good but inconsistent','Professional-standard copy consistently'],            skill:'Writing'},
+    {q:'Have you managed any marketing campaigns?',              opts:['None','Academic project only','Real campaigns with measurable results'],                         skill:'Campaign Management'},
+    {q:'Rate your understanding of marketing theory (STP, 4Ps)',opts:['Limited knowledge','Good theoretical foundation','Applied understanding with real examples'],     skill:'Marketing Fundamentals'},
+    {q:'Do you understand platform-specific content strategy?',  opts:['General social user only','I understand differences across platforms','Built strategies with measurable results'], skill:'Social Media'},
+    {q:'How comfortable with CRM / marketing automation tools?', opts:['No experience','Used one tool briefly','Proficient in multiple tools'],                          skill:'CRM'}
+  ],
+  'Financial Analyst':[
+    {q:'Rate your financial modelling skills (Excel, DCF, LBO)', opts:['No experience','Basic Excel models','Advanced models — real case studies'],                       skill:'Financial Modelling'},
+    {q:'How well do you understand financial statements?',       opts:['Basic concepts only','Can read P&L, balance sheet, cash flow','In-depth analysis, forensics'],  skill:'Financial Statements'},
+    {q:'Rate your knowledge of valuation techniques',            opts:['Not studied yet','I know the concepts (DCF, comps)','Applied in projects or internship'],        skill:'Valuation'},
+    {q:'Rate your Excel proficiency for financial work',         opts:['Basic formulas','Pivot tables, VLOOKUP, financial formulas','Advanced — Power Query, complex models'], skill:'Excel'},
+    {q:'How strong is your corporate finance foundation?',       opts:['Weak — I struggle with core concepts','Moderate — adequate for coursework','Strong — WACC, TVM, capital structure'], skill:'Corporate Finance'},
+    {q:'Rate your quantitative problem-solving skills',          opts:['Need improvement','Good with structured guidance','Strong and independent'],                     skill:'Quantitative Skills'},
+    {q:'How well do you communicate financial insights?',        opts:['I struggle with presentations','Average presenter','Clear and confident'],                       skill:'Communication'}
+  ]
+};
+
+// ══ APP STATE ════════════════════════════════════════════════════
+var mode = 'student', page = 'login';
+var aStep = 0, aAnswers = {}, aRole = '', aQs = [];
+var profileStep = 0;
+var expandedRole = -1;
+
+// ══ HELPERS ══════════════════════════════════════════════════════
+function sc(s)  { return s>=71?'var(--ok-d)':s>=40?'var(--amber)':'var(--red-d)'; }
+function bc(st) { return st==='ready'?'badge-ready':st==='improving'?'badge-improving':'badge-not-ready'; }
+function bt(st) { return st==='ready'?'✓ Ready':st==='improving'?'⟳ Improving':'✕ Not Ready'; }
+function pc(p)  { return p==='critical'?'var(--red-d)':p==='moderate'?'#92400E':'var(--muted)'; }
+function pct(v) { return '<div class="prog-track prog-sm"><div class="prog-fill prog-sm" style="width:'+v+'%;background:var(--lp-mid)"></div></div>'; }
+function av(name,sz) {
+  sz = sz||32;
+  var ini = name.split(' ').map(function(x){return x[0];}).join('').slice(0,2);
+  return '<div class="avatar" style="width:'+sz+'px;height:'+sz+'px;font-size:'+(sz<28?9:11)+'px">'+ini+'</div>';
+}
+function tag(txt,cls) { return '<span class="tag '+(cls||'tag-def')+'">'+txt+'</span>'; }
+function badge(txt,cls) { return '<span class="badge '+(cls||'badge-gray')+'">'+txt+'</span>'; }
+
+// ══ NAV ══════════════════════════════════════════════════════════
+function switchMode(m) {
+  mode = m;
+  var p = PERSONAS[m];
+  document.getElementById('uName').textContent  = p.name;
+  document.getElementById('uRole').textContent  = p.role;
+  document.getElementById('uAvatar').textContent = p.av;
+  document.getElementById('modeSelect').value   = m;
+  renderNav();
+  go(NAVS[m][0].id);
+}
+
+function renderNav() {
+  var html = '', lastG = '';
+  var items = NAVS[mode] || [];
+  for (var i=0;i<items.length;i++) {
+    var it = items[i];
+    if (it.g && it.g !== lastG) { html += '<div class="sb-section">'+it.g+'</div>'; lastG = it.g; }
+    html += '<div class="sb-item'+(it.id===page?' active':'')+'" onclick="go(\''+it.id+'\')"><span class="sb-icon">'+it.icon+'</span>'+it.label+'</div>';
+  }
+  document.getElementById('navContainer').innerHTML = html;
+}
+
+function go(p) {
+  page = p;
+  renderNav();
+  document.getElementById('pageTitle').textContent = TITLES[p] || p;
+  var fn = PAGES[p];
+  document.getElementById('pageContent').innerHTML = fn ? fn() : '<div class="card"><p class="text-muted">Coming soon.</p></div>';
+  if (p==='s_assessment') { aStep=0; aAnswers={}; }
+  if (p==='s_profile')    { profileStep=0; renderProfileStep(); }
+}
+
+function toast(msg, type) {
+  var el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.borderLeftColor = type==='red'?'var(--red)':type==='blue'?'var(--lp-mid)':'var(--lp-light)';
+  el.classList.add('show');
+  setTimeout(function(){ el.classList.remove('show'); }, 3000);
+}
+
+function quickLogin(m) {
+  document.getElementById('modeSelect').value = m;
+  switchMode(m);
+  toast('Logged in as '+PERSONAS[m].name, 'green');
+}
+
+// ══ PAGE BUILDERS ════════════════════════════════════════════════
+// Rule: NEVER use backtick inside another backtick.
+// All dynamic HTML is built with string concatenation (+) and join('').
+
+var PAGES = {};
+
+// ── LOGIN ─────────────────────────────────────────────────────────
+PAGES.login = function() {
+  function personaCard(m, icon, name, sub, features, accent) {
+    var chips = '';
+    for (var i=0;i<features.length;i++) {
+      chips += '<span style="background:'+accent.bg+';color:'+accent.fg+';border:1px solid '+accent.bd+';border-radius:4px;padding:2px 8px;font-size:11px;font-weight:600">&#10003; '+features[i]+'</span> ';
+    }
+    return '<button class="demo-card" onclick="quickLogin(\''+m+'\')">'+
+      '<div style="font-size:22px;margin-bottom:8px">'+icon+'</div>'+
+      '<div style="font-weight:700;color:var(--ink);margin-bottom:3px;font-size:14px">'+name+'</div>'+
+      '<div style="font-size:12px;color:var(--muted);margin-bottom:10px">'+sub+'</div>'+
+      '<div style="display:flex;flex-wrap:wrap;gap:5px">'+chips+'</div>'+
+      '</button>';
+  }
+  var brandAccent  = {bg:'var(--lp-tint)',  fg:'var(--lp-deep)', bd:'var(--lp-tint-bd)'};
+  var midAccent    = {bg:'#EFE9F8',         fg:'#43227A',        bd:'#CFBEEA'};
+  var lightAccent  = {bg:'#F1ECFA',         fg:'#5B2D9E',        bd:'#D9CBEF'};
+
+  return '<div style="max-width:540px;margin:40px auto">'+
+    '<div class="text-center mb-4">'+
+      '<div style="display:inline-block;margin-bottom:10px">'+
+        '<svg viewBox="0 0 360 80" xmlns="http://www.w3.org/2000/svg" style="height:64px;width:auto;display:block">'+
+          '<defs>'+
+            '<linearGradient id="lpGradLogin" x1="0" y1="0" x2="1" y2="0">'+
+              '<stop offset="0%" stop-color="#2D0F6F"/>'+
+              '<stop offset="55%" stop-color="#5B2D9E"/>'+
+              '<stop offset="100%" stop-color="#9B7FD4"/>'+
+            '</linearGradient>'+
+          '</defs>'+
+          '<text x="0" y="60" font-family="Nunito,Varela Round,sans-serif" font-weight="800" font-size="68" letter-spacing="-3" fill="url(#lpGradLogin)">Leapath.</text>'+
+        '</svg>'+
+      '</div>'+
+      '<div style="font-size:14px;color:var(--ink3);margin-top:2px;font-weight:600;letter-spacing:.02em">The structured leap from education to employability.</div>'+
+      '<div style="font-size:12px;color:var(--muted);margin-top:6px">Placement Readiness · Verified Profiles · Cohort Intelligence</div>'+
+    '</div>'+
+    '<div class="card" style="padding:28px">'+
+      '<div style="font-size:11px;font-weight:700;color:var(--lp-mid);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px">Choose a role to explore</div>'+
+      '<div style="display:grid;gap:12px">'+
+        personaCard('student','&#127891;','Student — Arjun Mehta','CSE Final Year · Demo University',
+          ['Role fit scores vs 50 roles','Skill gap breakdown','Learning path','Placement prediction'],brandAccent)+
+        personaCard('tpo','&#129489;&#8205;&#128188;','TPO — Dr. Priya Sharma','Training &amp; Placement Officer',
+          ['Cohort overview','Skill gap heatmap','At-risk panel','NAAC reports'],midAccent)+
+        personaCard('employer','&#127970;','Employer — Infosys Hiring Lead','Campus Recruitment · Hyderabad',
+          ['Verified candidates','Match % by role','6-stage kanban','Compare profiles'],lightAccent)+
+      '</div>'+
+    '</div>'+
+    '<div class="text-center mt-3" style="font-size:11px;color:var(--subtle)">Leapath v5 · Demo Prototype · May 2026 · Confidential</div>'+
+  '</div>';
+};
+
+// ── STUDENT DASHBOARD ─────────────────────────────────────────────
+PAGES.s_dashboard = function() {
+  var ready = BATCH.filter(function(s){return s.status==='ready';}).length;
+  var avg   = Math.round(BATCH.reduce(function(a,s){return a+s.score;},0)/BATCH.length);
+
+  // role fit rows
+  var roleRows = '';
+  for (var i=0;i<S.topRoles.length;i++) {
+    var r = S.topRoles[i];
+    var isOpen = expandedRole===i;
+    var skillDetail = '';
+    if (isOpen) {
+      skillDetail = '<div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border)">';
+      skillDetail += '<div style="font-size:11px;color:var(--muted);margin-bottom:6px;font-weight:600">Skills matched vs required</div>';
+      for (var j=0;j<S.skills.length&&j<6;j++) {
+        var sk = S.skills[j];
+        skillDetail += '<div class="flex items-center gap-2 mb-1" style="margin-bottom:6px">'+
+          '<div style="width:150px;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+sk.name+'</div>'+
+          '<div class="prog-track prog-sm" style="flex:1"><div class="prog-fill prog-sm" style="width:'+sk.score+'%;background:'+(sk.ok?'var(--ok)':'var(--red)')+'"></div></div>'+
+          '<span style="font-size:11px;width:28px;text-align:right;color:'+(sk.ok?'var(--ok-d)':'var(--red-d)')+';font-weight:700">'+sk.score+'</span>'+
+          '</div>';
+      }
+      skillDetail += '</div>';
+    }
+    roleRows += '<div class="role-card'+(isOpen?' open':'')+'" onclick="expandedRole='+(isOpen?-1:i)+';go(\'s_dashboard\')">'+
+      '<div class="flex items-center gap-3">'+
+        '<div style="font-size:24px;font-weight:800;color:'+sc(r.score)+';min-width:36px;letter-spacing:-1px">'+r.score+'</div>'+
+        '<div style="flex:1">'+
+          '<div style="font-size:13px;font-weight:700">'+r.name+'</div>'+
+          '<div class="flex items-center gap-3 mt-1">'+
+            '<div class="prog-track prog-sm" style="width:80px"><div class="prog-fill prog-sm" style="width:'+r.score+'%;background:'+sc(r.score)+'"></div></div>'+
+            '<span style="font-size:11px;color:var(--muted)">demand '+r.demand+'%</span>'+
+          '</div>'+
+        '</div>'+
+        '<span style="font-size:12px;color:var(--muted);font-weight:600">'+(r.gaps>0?r.gaps+' gap'+(r.gaps>1?'s':''):'&#10003; fit')+'</span>'+
+      '</div>'+
+      skillDetail+
+    '</div>';
+  }
+
+  // trend bars — use brand purple gradient for "current week" highlight
+  var trendBars = '';
+  for (var i=0;i<S.weeklyScores.length;i++) {
+    var s = S.weeklyScores[i], last=(i===S.weeklyScores.length-1);
+    trendBars += '<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">'+
+      '<div style="font-size:10px;color:var(--muted);font-weight:700">'+s+'</div>'+
+      '<div style="width:100%;background:'+(last?'var(--lp-gradient)':'var(--lp-tint)')+';border-radius:4px 4px 0 0;height:'+Math.round(s*80/100)+'px;border:1px solid '+(last?'var(--lp-mid)':'var(--lp-tint-bd)')+';min-height:4px"></div>'+
+      '<div style="font-size:9px;color:var(--subtle);font-weight:600">W'+(i+1)+'</div>'+
+    '</div>';
+  }
+
+  // gap rows
+  var gapRows = '';
+  for (var i=0;i<S.gaps.length;i++) {
+    var g = S.gaps[i];
+    gapRows += '<div class="flex items-center gap-3 border-b" style="padding:9px 0">'+
+      '<div style="width:8px;height:8px;border-radius:50%;background:'+pc(g.priority)+';flex-shrink:0"></div>'+
+      '<div style="flex:1;font-size:13px;font-weight:500">'+g.skill+'</div>'+
+      '<span style="font-size:11px;color:'+pc(g.priority)+';font-weight:700">'+g.gap+'pt · '+g.priority+'</span>'+
+    '</div>';
+  }
+
+  return '<div class="g4 mb-4">'+
+    '<div class="mc"><div class="mc-label">Readiness Score</div><div class="mc-value" style="color:'+sc(S.score)+'">'+S.score+'</div>'+
+      '<div class="mc-sub">out of 100 &nbsp;'+badge(bt(S.status),bc(S.status))+'</div></div>'+
+    '<div class="mc"><div class="mc-label">Placement Probability</div><div class="mc-value" style="color:var(--amber)">'+S.probPct+'%</div>'+
+      '<div class="mc-sub">Risk: '+S.riskLevel+'</div></div>'+
+    '<div class="mc"><div class="mc-label">Profile Complete</div><div class="mc-value" style="color:var(--lp-mid)">'+S.completion+'%</div>'+
+      '<div class="mc-sub">'+pct(S.completion)+'</div></div>'+
+    '<div class="mc"><div class="mc-label">Evidence Verified</div><div class="mc-value" style="color:var(--ok-d)">2</div>'+
+      '<div class="mc-sub">1 pending review</div></div>'+
+  '</div>'+
+  '<div class="g2">'+
+    '<div class="card">'+
+      '<div class="flex items-center justify-between mb-3">'+
+        '<div><div class="card-title">Role fit scores</div>'+
+        '<div style="font-size:11px;color:var(--muted)">&Sigma;(min(p/req,1.0)&times;w)&times;100 &mdash; 50-role taxonomy</div></div>'+
+        '<button class="btn-outline btn-xs" onclick="toast(\'Scoring all 50 roles in live app…\',\'blue\')">&#8635; Refresh</button>'+
+      '</div>'+
+      roleRows+
+    '</div>'+
+    '<div>'+
+      '<div class="card mb-4"><div class="card-title mb-3">6-week score trend</div>'+
+        '<div style="display:flex;align-items:flex-end;gap:8px;height:80px">'+trendBars+'</div>'+
+        '<div style="font-size:11px;color:var(--ok-d);margin-top:10px;font-weight:700">&#8593; +24 points over 6 weeks</div>'+
+      '</div>'+
+      '<div class="card mb-4"><div class="card-title mb-3">Priority gaps to close</div>'+gapRows+'</div>'+
+      '<div class="card" style="background:var(--lp-gradient-dark);border-color:transparent;color:#fff">'+
+        '<div style="font-size:10px;color:rgba(196,175,240,.7);text-transform:uppercase;letter-spacing:.12em;margin-bottom:10px;font-weight:700">Placement prediction</div>'+
+        '<div style="display:flex;align-items:baseline;gap:8px;margin-bottom:8px">'+
+          '<div style="font-size:46px;font-weight:800;color:#fff;line-height:1;letter-spacing:-2px">'+S.probPct+'<span style="font-size:18px;font-weight:400;color:rgba(196,175,240,.6)">%</span></div>'+
+          '<div style="font-size:13px;color:rgba(255,255,255,.78)">placement probability</div>'+
+        '</div>'+
+        '<div style="font-size:11px;color:rgba(196,175,240,.75);font-family:\'JetBrains Mono\',monospace;background:rgba(0,0,0,.22);padding:8px 10px;border-radius:6px;margin-bottom:10px;line-height:1.6;border:1px solid rgba(196,175,240,.12)">'+
+          'WEIGHTS_NO_OUTCOME={skill:.625,project:.25,demand:.125}<br>'+
+          'p = sigmoid(score&times;.4+skills&times;.25+&hellip;) &rarr; [.05,.95]'+
+        '</div>'+
+        '<div style="font-size:12px;color:rgba(255,255,255,.92)">&#128204; '+S.action+'</div>'+
+      '</div>'+
+    '</div>'+
+  '</div>';
+};
+
+// ── ASSESSMENT ────────────────────────────────────────────────────
+PAGES.s_assessment = function() {
+  return '<div id="aWrap">'+
+    '<div id="aS0" style="max-width:580px;margin:0 auto">'+
+      '<div class="card" style="text-align:center;padding:40px">'+
+        '<div style="font-size:44px;margin-bottom:16px">&#127919;</div>'+
+        '<h2 style="margin-bottom:8px;font-size:22px;font-weight:800;color:var(--ink);letter-spacing:-.3px">Placement Readiness Assessment</h2>'+
+        '<p style="color:var(--muted);margin-bottom:8px;max-width:420px;margin-left:auto;margin-right:auto">7 questions · 3 minutes · Role fit score + skill gaps + learning path</p>'+
+        '<p style="color:var(--lp-mid);margin-bottom:24px;font-size:12px;font-weight:600;letter-spacing:.02em">Your structured leap from education to employability starts here.</p>'+
+        '<div class="g2" style="margin-bottom:24px;text-align:left">'+
+          '<div class="form-group"><label class="form-label">Department</label>'+
+            '<select class="form-select" id="aDept">'+
+              '<option>Computer Science &amp; Engineering</option>'+
+              '<option>Electronics &amp; Communication</option>'+
+              '<option>Mechanical Engineering</option>'+
+              '<option>MBA / Management</option>'+
+              '<option>Commerce &amp; Finance</option>'+
+            '</select></div>'+
+          '<div class="form-group"><label class="form-label">Target role</label>'+
+            '<select class="form-select" id="aRoleSelect">'+
+              '<option>Software Engineer</option>'+
+              '<option>Data Analyst</option>'+
+              '<option>Marketing Manager</option>'+
+              '<option>Financial Analyst</option>'+
+            '</select></div>'+
+        '</div>'+
+        '<button class="btn-grad btn-lg" onclick="startAssessment()">Start Assessment &rarr;</button>'+
+      '</div>'+
+    '</div>'+
+    '<div id="aS1" class="hidden"></div>'+
+    '<div id="aS2" class="hidden"></div>'+
+  '</div>';
+};
+
+// ── PROFILE ───────────────────────────────────────────────────────
+PAGES.s_profile = function() {
+  var steps = ['Basic Info','Skills','Projects','Certifications','Evidence'];
+  var navHTML = '';
+  for (var i=0;i<steps.length;i++) {
+    var cls = i < profileStep ? ' done' : i===profileStep ? ' active' : '';
+    navHTML += '<div class="pb-step'+cls+'" onclick="profileStep='+i+';renderProfileStep()">'+
+      '<div class="pb-step-icon">'+(i<profileStep?'&#10003;':i+1)+'</div>'+steps[i]+
+    '</div>';
+  }
+  return '<div class="pb-wrap">'+
+    '<div class="pb-nav">'+
+      '<div style="padding:14px 16px 10px;font-size:12px;font-weight:700;color:var(--ink3);letter-spacing:.01em">Profile builder</div>'+
+      '<div style="padding:0 16px 12px">'+
+        '<div class="prog-track prog-sm"><div class="prog-fill prog-sm" style="width:'+S.completion+'%;background:var(--lp-mid)"></div></div>'+
+        '<div style="font-size:10px;color:var(--muted);margin-top:4px;font-weight:600">'+S.completion+'% complete</div>'+
+      '</div>'+
+      navHTML+
+    '</div>'+
+    '<div class="pb-body" id="pbBody"></div>'+
+  '</div>';
+};
+
+// ── EVIDENCE ──────────────────────────────────────────────────────
+PAGES.s_evidence = function() {
+  var rows = '';
+  for (var i=0;i<S.evidence.length;i++) {
+    var e = S.evidence[i];
+    rows += '<div class="flex items-center gap-3 border-b" style="padding:11px 0">'+
+      '<div style="width:34px;height:34px;border-radius:8px;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;border:1px solid var(--border)">&#128196;</div>'+
+      '<div style="flex:1"><div style="font-size:13px;font-weight:500">'+e.title+'</div>'+
+      '<div class="text-xs text-muted">'+e.type+'</div></div>'+
+      badge(e.status==='approved'?'&#10003; Approved':'&#9203; Pending', e.status==='approved'?'badge-ready':'badge-improving')+
+      (e.status==='approved'?'<button class="btn-outline btn-xs" onclick="toast(\'Opening credential…\',\'green\')">View</button>':'')+
+    '</div>';
+  }
+  return '<div class="g3 mb-4">'+
+    '<div class="mc"><div class="mc-label">Total submitted</div><div class="mc-value">3</div></div>'+
+    '<div class="mc"><div class="mc-label">Approved</div><div class="mc-value" style="color:var(--ok-d)">2</div></div>'+
+    '<div class="mc"><div class="mc-label">Under review</div><div class="mc-value" style="color:var(--amber)">1</div></div>'+
+  '</div>'+
+  '<div class="card mb-4"><div class="card-title mb-3">My submissions</div>'+rows+'</div>'+
+  '<div class="card">'+
+    '<div class="card-title mb-1">Submit new evidence</div>'+
+    '<div class="card-desc">Upload proof of skills, certifications, and projects. Approved items get a verified badge on your public profile.</div>'+
+    '<div class="g2 mb-3">'+
+      '<div class="form-group"><label class="form-label">Evidence type</label>'+
+        '<select class="form-select"><option>Certificate</option><option>Project / GitHub</option><option>Internship Letter</option><option>Workshop Attendance</option></select></div>'+
+      '<div class="form-group"><label class="form-label">Title</label><input type="text" placeholder="e.g. Google Data Analytics Certificate"></div>'+
+    '</div>'+
+    '<div class="form-group"><label class="form-label">Verification link</label><input type="url" placeholder="https://coursera.org/verify/…"></div>'+
+    '<div class="form-group"><label class="form-label">Note for reviewer</label><textarea style="height:56px" placeholder="Context that helps the TPO verify this…"></textarea></div>'+
+    '<button class="btn-primary" onclick="toast(\'Evidence submitted! You\'ll be notified within 48 hours.\',\'blue\')">Submit for Verification</button>'+
+  '</div>';
+};
+
+// ── LEARNING PATH ─────────────────────────────────────────────────
+PAGES.s_learning = function() {
+  var steps = '';
+  for (var i=0;i<S.learning.length;i++) {
+    var c = S.learning[i];
+    var cls = c.done?' done':c.locked?' locked':'';
+    var actions = '';
+    if (c.locked) {
+      actions = badge('&#128274; Locked &mdash; complete step '+i+' first','badge-gray');
+    } else if (c.done) {
+      actions = badge('&#10003; Completed','badge-ready');
+    } else {
+      actions = '<div class="flex gap-2">'+
+        '<button class="btn-blue btn-sm" onclick="toast(\'Opening '+c.title+' on '+c.provider+'…\',\'blue\')">Start course &rarr;</button>'+
+        '<button class="btn-outline btn-sm" onclick="markDone('+i+')">Mark complete</button>'+
+      '</div>';
+    }
+    steps += '<div class="lp-step'+cls+'">'+
+      '<div class="flex items-start gap-4">'+
+        '<div style="width:36px;height:36px;border-radius:50%;background:'+(c.done?'var(--ok)':c.locked?'var(--border)':'var(--lp-mid)')+';display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:13px;flex-shrink:0">'+(c.done?'&#10003;':i+1)+'</div>'+
+        '<div style="flex:1">'+
+          '<div style="font-size:14px;font-weight:600;margin-bottom:2px">'+c.title+'</div>'+
+          '<div style="font-size:12px;color:var(--muted);margin-bottom:10px">'+c.provider+' · '+c.hrs+' hours · Gap: <strong>'+c.skill+'</strong></div>'+
+          actions+
+        '</div>'+
+      '</div>'+
+    '</div>';
+    if (i < S.learning.length-1) steps += '<div class="lp-connector"></div>';
+  }
+  return '<div class="info info-blue mb-4">Learning path generated from your top 3 skill gaps for <strong>Software Engineer</strong>. Complete each course to unlock the next.</div>'+
+    '<div style="max-width:640px">'+steps+
+    '<div class="card mt-4" style="border-style:dashed;background:transparent">'+
+      '<div class="text-center text-muted" style="font-size:13px">'+
+        '<div style="font-size:22px;margin-bottom:8px">+</div>More courses unlock as you close gaps.<br>'+
+        '<button class="btn-outline btn-sm mt-3" onclick="toast(\'Regenerating path from gaps…\',\'blue\')">Regenerate learning path</button>'+
+      '</div>'+
+    '</div>'+
+  '</div>';
+};
+
+// ── PUBLIC PROFILE ────────────────────────────────────────────────
+PAGES.s_public = function() {
+  var skillTags = '';
+  for (var i=0;i<S.skills.length;i++) {
+    var sk = S.skills[i];
+    skillTags += tag((sk.ok?'&#10003; ':'')+sk.name, sk.ok?'tag-ok':'tag-def');
+  }
+  var certRows = '';
+  for (var i=0;i<S.certs.length;i++) {
+    certRows += '<div style="font-size:13px;color:var(--ink3);padding:6px 0;border-bottom:1px solid var(--border)">&#127885; '+S.certs[i]+'</div>';
+  }
+  var projCards = '';
+  for (var i=0;i<S.projects.length;i++) {
+    var p = S.projects[i];
+    projCards += '<div style="border:1px solid var(--border);border-radius:var(--r);padding:12px;margin-bottom:8px">'+
+      '<div style="font-size:13px;font-weight:600;margin-bottom:3px">'+p.title+'</div>'+
+      '<div style="font-size:11px;color:var(--muted);margin-bottom:8px">'+p.tech+'</div>'+
+      '<div class="flex items-center justify-between">'+
+        '<a href="#" style="font-size:11px;color:var(--blue)">&#128279; '+p.link+'</a>'+
+        badge(p.verified?'&#10003; TPO Verified':'Pending review', p.verified?'badge-ready':'badge-gray')+
+      '</div>'+
+    '</div>';
+  }
+  return '<div style="background:var(--lp-gradient-dark);border-radius:var(--rx);padding:30px;color:#fff;display:flex;align-items:center;gap:22px;margin-bottom:18px;box-shadow:0 8px 28px rgba(45,15,111,.22)">'+
+    '<div style="width:78px;height:78px;border-radius:50%;background:rgba(196,175,240,.22);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:var(--lp-lavender);flex-shrink:0;border:3px solid rgba(196,175,240,.35)">AM</div>'+
+    '<div style="flex:1">'+
+      '<div style="font-size:22px;font-weight:800;margin-bottom:4px;letter-spacing:-.3px">'+S.name+'</div>'+
+      '<div style="font-size:13px;opacity:.78;margin-bottom:10px">'+S.dept+' · Demo University, Hyderabad · Graduating May 2026</div>'+
+      '<div style="display:flex;flex-wrap:wrap;gap:7px">'+
+        '<span style="background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:3px 12px;font-size:12px;font-weight:600">Software Engineer</span>'+
+        '<span style="background:rgba(196,175,240,.22);border:1px solid rgba(196,175,240,.4);border-radius:20px;padding:3px 12px;font-size:12px;color:var(--lp-lavender);font-weight:600">&#10003; Verified by Institution</span>'+
+      '</div>'+
+    '</div>'+
+    '<div style="text-align:right;flex-shrink:0">'+
+      '<div style="font-size:10px;color:rgba(196,175,240,.65);margin-bottom:4px;letter-spacing:.1em;text-transform:uppercase;font-weight:700">Readiness Score</div>'+
+      '<div style="font-size:54px;font-weight:800;color:#fff;line-height:1;letter-spacing:-2.5px">'+S.score+'<span style="font-size:20px;opacity:.5;font-weight:600">/100</span></div>'+
+      badge(bt(S.status),bc(S.status))+
+    '</div>'+
+  '</div>'+
+  '<div class="g2">'+
+    '<div>'+
+      '<div style="background:var(--white);border:1px solid var(--border);border-radius:var(--rl);padding:20px;margin-bottom:12px">'+
+        '<div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border)">Verified Skills</div>'+
+        skillTags+
+      '</div>'+
+      '<div style="background:var(--white);border:1px solid var(--border);border-radius:var(--rl);padding:20px">'+
+        '<div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border)">Certifications</div>'+
+        certRows+
+      '</div>'+
+    '</div>'+
+    '<div>'+
+      '<div style="background:var(--white);border:1px solid var(--border);border-radius:var(--rl);padding:20px;margin-bottom:12px">'+
+        '<div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border)">Projects</div>'+
+        projCards+
+      '</div>'+
+      '<div style="display:flex;gap:10px">'+
+        '<button class="btn-grad" onclick="toast(\'Copied: leapath.in/p/arjun-mehta-2026\',\'green\')">&#128279; Share profile</button>'+
+        '<button class="btn-outline" onclick="toast(\'Downloading PDF portfolio…\',\'blue\')">&#128196; Download PDF</button>'+
+      '</div>'+
+    '</div>'+
+  '</div>';
+};
+
+// ── TPO DASHBOARD ─────────────────────────────────────────────────
+PAGES.t_dashboard = function() {
+  var ready    = BATCH.filter(function(s){return s.status==='ready';}).length;
+  var improving= BATCH.filter(function(s){return s.status==='improving';}).length;
+  var notReady = BATCH.filter(function(s){return s.status==='not-ready';}).length;
+  var avg      = Math.round(BATCH.reduce(function(a,s){return a+s.score;},0)/BATCH.length);
+
+  var roiStats = [
+    [avg+'/100','Avg readiness','was 52','var(--lp-lavender)'],
+    [Math.round(ready/BATCH.length*100)+'%','Placement ready','was 22%','var(--lp-lavender)'],
+    ['18','Evidence approved','this month','#A7F3D0'],
+    ['+6.8','Score improvement','month-on-month','#FCD34D']
+  ];
+  var roiHTML = '';
+  for (var i=0;i<roiStats.length;i++) {
+    var r = roiStats[i];
+    roiHTML += '<div style="text-align:center">'+
+      '<div style="font-size:32px;font-weight:700;color:'+r[3]+';line-height:1">'+r[0]+'</div>'+
+      '<div style="font-size:12px;color:rgba(255,255,255,.7);margin:3px 0">'+r[1]+'</div>'+
+      '<div style="font-size:11px;color:rgba(255,255,255,.35)">'+r[2]+'</div>'+
+    '</div>';
+  }
+
+  var topRows = '';
+  var topStudents = BATCH.filter(function(s){return s.status==='ready';}).slice(0,5);
+  for (var i=0;i<topStudents.length;i++) {
+    var s = topStudents[i];
+    topRows += '<div class="flex items-center gap-3 border-b" style="padding:9px 0">'+
+      '<div style="font-weight:800;color:var(--subtle);width:18px;font-size:13px">'+(i+1)+'</div>'+
+      av(s.name,28)+
+      '<div style="flex:1"><div style="font-size:13px;font-weight:600">'+s.name+'</div><div class="text-xs text-muted">'+s.dept+' · '+s.role+'</div></div>'+
+      '<div style="font-size:16px;font-weight:800;color:var(--ok-d)">'+s.score+'</div>'+
+      badge('&#10003; Ready','badge-ready')+
+    '</div>';
+  }
+
+  var quickActions = [
+    ['&#9888; At-risk students','2 students need immediate intervention','t_atrisk'],
+    ['&#128203; Verification queue','3 evidence items pending review','t_verify'],
+    ['&#128202; Skill gap heatmap','Top gaps: System Design, SQL, APIs','t_gaps'],
+    ['&#128200; Benchmark report','Top 32% nationally · Tier: Advanced','t_benchmark'],
+    ['&#128196; Download NAAC report','One-click export for Criterion V','t_reports']
+  ];
+  var qaHTML = '';
+  for (var i=0;i<quickActions.length;i++) {
+    var a = quickActions[i];
+    qaHTML += '<div class="flex items-center gap-3 border-b" style="padding:10px 0;cursor:pointer" onclick="go(\''+a[2]+'\')">'+
+      '<div style="flex:1"><div style="font-size:13px;font-weight:500">'+a[0]+'</div><div class="text-xs text-muted">'+a[1]+'</div></div>'+
+      '<span style="color:var(--muted)">&rsaquo;</span>'+
+    '</div>';
+  }
+
+  return '<div class="roi-box mb-4"><div class="roi-title">&#128200; 30-Day ROI &mdash; show to Director &amp; NAAC auditors</div><div class="g4">'+roiHTML+'</div></div>'+
+  '<div class="g4 mb-4">'+
+    '<div class="mc"><div class="mc-label">Total students</div><div class="mc-value">'+BATCH.length+'</div><div class="mc-sub">Final year batch 2026</div></div>'+
+    '<div class="mc"><div class="mc-label">&#129001; Placement ready</div><div class="mc-value" style="color:var(--ok-d)">'+ready+'</div><div class="mc-sub">'+Math.round(ready/BATCH.length*100)+'% of batch</div></div>'+
+    '<div class="mc"><div class="mc-label">&#129000; Improving</div><div class="mc-value" style="color:var(--amber)">'+improving+'</div><div class="mc-sub">Need focused coaching</div></div>'+
+    '<div class="mc"><div class="mc-label">&#128999; Not ready</div><div class="mc-value" style="color:var(--red-d)">'+notReady+'</div><div class="mc-sub">Urgent intervention</div></div>'+
+  '</div>'+
+  '<div class="g2">'+
+    '<div class="card"><div class="card-title mb-3">Top performers this batch</div>'+topRows+
+      '<button class="btn-outline btn-sm mt-3 w-full" onclick="go(\'t_students\')">View all students &rarr;</button></div>'+
+    '<div class="card"><div class="card-title mb-3">Quick actions</div>'+qaHTML+'</div>'+
+  '</div>';
+};
+
+// ── TPO STUDENTS ──────────────────────────────────────────────────
+PAGES.t_students = function() {
+  var rows = '';
+  for (var i=0;i<BATCH.length;i++) {
+    var s = BATCH[i];
+    rows += '<tr onclick="toast(\'Opening profile for '+s.name+'…\',\'blue\')">'+
+      '<td style="font-weight:500">'+s.name+'</td>'+
+      '<td class="text-muted">'+s.dept+'</td>'+
+      '<td class="text-muted">'+s.role+'</td>'+
+      '<td><span style="font-weight:700;color:'+sc(s.score)+'">'+s.score+'</span></td>'+
+      '<td>'+badge(bt(s.status),bc(s.status))+'</td>'+
+      '<td><div class="flex items-center gap-2">'+pct(s.completion)+'<span class="text-xs text-muted">'+s.completion+'%</span></div></td>'+
+      '<td><span style="color:'+(s.prob>=.7?'var(--ok-d)':s.prob>=.45?'var(--amber)':'var(--red-d)')+';font-weight:700">'+Math.round(s.prob*100)+'%</span></td>'+
+      '<td>'+badge(s.verified?'&#10003;':'&mdash;',s.verified?'badge-ready':'badge-gray')+'</td>'+
+    '</tr>';
+  }
+  return '<div class="card">'+
+    '<div class="flex items-center justify-between mb-4">'+
+      '<div><div class="card-title">All Students &mdash; Batch 2026</div><div class="card-desc" style="margin-bottom:0">'+BATCH.length+' students</div></div>'+
+      '<button class="btn-outline btn-sm" onclick="toast(\'Exporting CSV…\',\'blue\')">&#128229; Export CSV</button>'+
+    '</div>'+
+    '<div class="flex gap-3 mb-4">'+
+      '<input type="text" placeholder="Search by name…" style="width:200px">'+
+      '<select class="form-select" style="width:150px"><option>All departments</option><option>CSE</option><option>MBA</option><option>ECE</option><option>Mech</option></select>'+
+      '<select class="form-select" style="width:150px"><option>All statuses</option><option>Ready</option><option>Improving</option><option>Not Ready</option></select>'+
+    '</div>'+
+    '<table class="tbl">'+
+      '<thead><tr><th>Name</th><th>Dept</th><th>Target Role</th><th>Score</th><th>Status</th><th>Profile</th><th>Probability</th><th>Verified</th></tr></thead>'+
+      '<tbody>'+rows+'</tbody>'+
+    '</table>'+
+  '</div>';
+};
+
+// ── TPO SKILL GAPS ────────────────────────────────────────────────
+PAGES.t_gaps = function() {
+  var rows = '';
+  for (var i=0;i<COHORT_GAPS.length;i++) {
+    var g = COHORT_GAPS[i];
+    rows += '<div class="flex items-center gap-4 border-b" style="padding:12px 0">'+
+      '<div style="min-width:180px">'+
+        '<div style="font-size:13px;font-weight:600;margin-bottom:2px">'+g.skill+'</div>'+
+        '<span style="font-size:10px;color:var(--muted);background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:1px 6px">'+g.layer+'</span>'+
+      '</div>'+
+      '<div style="flex:1">'+
+        '<div class="prog-track prog-md"><div class="prog-fill prog-md" style="width:'+g.affected+'%;background:'+(g.priority==='critical'?'var(--red)':'var(--amber)')+'"></div></div>'+
+      '</div>'+
+      '<div style="min-width:120px;text-align:right">'+
+        '<div style="font-size:13px;font-weight:700;color:'+pc(g.priority)+'">'+g.affected+'% affected</div>'+
+        '<div class="text-xs text-muted">'+g.critical+' critical · avg '+g.avgGap+'pt gap</div>'+
+      '</div>'+
+      badge(g.priority, g.priority==='critical'?'badge-not-ready':'badge-improving')+
+    '</div>';
+  }
+  return '<div class="info info-blue mb-4">Cohort skill gap analysis &mdash; aggregated across all '+BATCH.length+' students. Use this to plan workshops and interventions.</div>'+
+  '<div class="card mb-4"><div class="card-title mb-3">Critical gaps &mdash; affecting &gt;40% of batch</div>'+rows+'</div>'+
+  '<div class="info info-amber"><strong>Recommended action:</strong> Run a 3-day System Design bootcamp &mdash; 38% of your CS students have a critical gap here. Engaging 1 instructor could move 12+ students from Improving &rarr; Ready before placements.</div>';
+};
+
+// ── TPO AT-RISK ───────────────────────────────────────────────────
+PAGES.t_atrisk = function() {
+  var atRisk = BATCH.filter(function(s){return s.status!=='ready';});
+  var rows = '';
+  for (var i=0;i<atRisk.length;i++) {
+    var s = atRisk[i];
+    rows += '<tr>'+
+      '<td style="font-weight:500">'+s.name+'</td>'+
+      '<td class="text-muted">'+s.dept+'</td>'+
+      '<td><span style="font-weight:700;color:'+sc(s.score)+'">'+s.score+'</span></td>'+
+      '<td>'+badge(s.risk, s.risk==='High'?'badge-not-ready':'badge-improving')+'</td>'+
+      '<td style="color:'+(s.prob>=.45?'var(--amber)':'var(--red-d)')+';font-weight:600">'+Math.round(s.prob*100)+'%</td>'+
+      '<td class="text-muted">'+s.lastActive+'</td>'+
+      '<td style="font-size:12px;max-width:200px">'+(s.action||'&mdash;')+'</td>'+
+    '</tr>';
+  }
+  return '<div class="g3 mb-4">'+
+    '<div class="mc"><div class="mc-label">At-risk students</div><div class="mc-value" style="color:var(--red-d)">'+atRisk.length+'</div><div class="mc-sub">'+Math.round(atRisk.length/BATCH.length*100)+'% of batch</div></div>'+
+    '<div class="mc"><div class="mc-label">High risk</div><div class="mc-value" style="color:var(--red-d)">'+BATCH.filter(function(s){return s.risk==='High';}).length+'</div><div class="mc-sub">Score below 40 &middot; urgent</div></div>'+
+    '<div class="mc"><div class="mc-label">Days to placement season</div><div class="mc-value">62</div><div class="mc-sub">Target: all medium &rarr; ready</div></div>'+
+  '</div>'+
+  '<div class="card">'+
+    '<div class="card-title mb-3">Students requiring intervention</div>'+
+    '<table class="tbl"><thead><tr><th>Name</th><th>Dept</th><th>Score</th><th>Risk</th><th>Probability</th><th>Last Active</th><th>Prescribed Action</th></tr></thead>'+
+    '<tbody>'+rows+'</tbody></table>'+
+  '</div>'+
+  '<div class="info info-red mt-4"><strong>Intervention plan:</strong> Week 1 &mdash; TPO one-on-one with Vikram and Meena (score &lt;35). Week 2 &mdash; Group skill session: Python fundamentals + AutoCAD basics. Week 4 &mdash; Re-assessment to track improvement.</div>';
+};
+
+// ── TPO VERIFICATION ──────────────────────────────────────────────
+PAGES.t_verify = function() {
+  var items = [
+    {name:'Rahul Sharma',  dept:'CSE', ev:'Flipkart Demand Forecasting Project',      link:'github.com/rahul/demand-forecast', type:'Project',     age:'2 hrs ago'},
+    {name:'Sneha Patel',   dept:'ECE', ev:'Python Data Analysis Cert — Coursera',     link:'coursera.org/cert/sneha-python',   type:'Certificate', age:'Yesterday'},
+    {name:'Vikram Singh',  dept:'Mech',ev:'AutoCAD Training Completion Certificate',   link:'drive.google.com/file/vikram',     type:'Certificate', age:'Yesterday'}
+  ];
+  var cards = '';
+  for (var i=0;i<items.length;i++) {
+    var it = items[i];
+    var slider = '';
+    if (it.type==='Project') {
+      slider = '<div style="background:var(--lp-tint);border:1px solid var(--lp-tint-bd);border-radius:var(--r);padding:14px;margin-bottom:12px">'+
+        '<div style="font-size:11px;font-weight:700;color:var(--lp-deep);margin-bottom:12px">&#11088; Project quality rating &mdash; feeds into scoring engine</div>'+
+        '<div class="g2">'+
+          '<div><label class="form-label">Technical complexity (0&ndash;100)</label>'+
+            '<input type="range" min="0" max="100" value="80" style="width:100%;accent-color:var(--lp-mid)">'+
+            '<div style="font-size:12px;font-weight:700;color:var(--lp-deep);margin-top:4px">80/100</div></div>'+
+          '<div><label class="form-label">Role relevance (0&ndash;10)</label>'+
+            '<input type="range" min="0" max="10" value="9" style="width:100%;accent-color:var(--lp-mid)">'+
+            '<div style="font-size:12px;font-weight:700;color:var(--lp-deep);margin-top:4px">9/10</div></div>'+
+        '</div>'+
+      '</div>';
+    }
+    cards += '<div class="vq-card">'+
+      '<div class="flex items-center gap-3 mb-3">'+
+        av(it.name,36)+
+        '<div style="flex:1"><div style="font-size:14px;font-weight:600">'+it.name+'</div><div class="text-xs text-muted">'+it.dept+' · '+it.age+'</div></div>'+
+        badge(it.type,'badge-gray')+
+      '</div>'+
+      '<div style="background:var(--surface);border-radius:var(--r);padding:12px;margin-bottom:12px;border:1px solid var(--border)">'+
+        '<div style="font-size:13px;font-weight:500;margin-bottom:4px">'+it.ev+'</div>'+
+        '<a href="#" style="font-size:12px;color:var(--blue)" onclick="toast(\'Opening link…\',\'blue\')">&#128279; '+it.link+'</a>'+
+      '</div>'+
+      slider+
+      '<div class="flex gap-2 items-center">'+
+        '<textarea placeholder="Reviewer comment (optional)…" style="flex:1;height:40px;font-size:12px"></textarea>'+
+        '<button class="btn-primary btn-sm" onclick="approveEv(this,\''+it.name+'\')">&#10003; Approve</button>'+
+        '<button class="btn-red btn-sm" onclick="toast(\'Rejection sent to '+it.name+'.\',\'red\')">&#10005; Reject</button>'+
+      '</div>'+
+    '</div>';
+  }
+  return '<div class="g3 mb-4">'+
+    '<div class="mc"><div class="mc-label">Pending review</div><div class="mc-value" style="color:var(--amber)">3</div></div>'+
+    '<div class="mc"><div class="mc-label">Approved this week</div><div class="mc-value" style="color:var(--ok-d)">8</div></div>'+
+    '<div class="mc"><div class="mc-label">Avg review time</div><div class="mc-value">4 hrs</div></div>'+
+  '</div>'+
+  '<div class="info info-blue mb-4">For <strong>Project / GitHub</strong> submissions, rate quality &mdash; these scores feed directly into the placement readiness engine.</div>'+
+  cards;
+};
+
+// ── TPO BENCHMARK ─────────────────────────────────────────────────
+PAGES.t_benchmark = function() {
+  var metricRows = '';
+  var metrics = [
+    ['Avg Readiness Score','63','55',63,55],
+    ['Employability Ratio','58%','48%',58,48],
+    ['Skill Index','60','52',60,52],
+    ['Verification Rate','50%','35%',50,35]
+  ];
+  for (var i=0;i<metrics.length;i++) {
+    var m = metrics[i];
+    metricRows += '<div style="margin-bottom:14px">'+
+      '<div class="flex justify-between text-xs mb-1"><span style="font-weight:600">'+m[0]+'</span>'+
+        '<span>You: <strong style="color:var(--ok-d)">'+m[1]+'</strong> &nbsp; National: '+m[2]+'</span></div>'+
+      '<div class="prog-track prog-md"><div class="prog-fill prog-md" style="width:'+m[3]+'%;background:var(--lp-mid)"></div></div>'+
+    '</div>';
+  }
+  var roleRows = '';
+  var roles = [['Software Engineer',72,65],['Data Analyst',85,68],['Marketing Manager',89,61],['Financial Analyst',81,70],['AI/ML Engineer',82,58]];
+  for (var i=0;i<roles.length;i++) {
+    var r = roles[i];
+    var up = r[1]>=r[2];
+    roleRows += '<div style="margin-bottom:12px">'+
+      '<div class="flex justify-between text-xs mb-1"><span style="font-weight:500">'+r[0]+'</span>'+
+        '<span style="color:'+(up?'var(--ok-d)':'var(--red-d)')+';font-weight:700">'+(up?'&#8593;':'&#8595;')+' '+r[1]+' vs '+r[2]+'</span></div>'+
+      '<div class="prog-track prog-sm"><div class="prog-fill prog-sm" style="width:'+r[1]+'%;background:'+(up?'var(--ok)':'var(--amber)')+'"></div></div>'+
+    '</div>';
+  }
+  return '<div class="bench-hero">'+
+    '<div class="g4">'+
+      '<div style="text-align:center"><div style="font-size:10px;color:rgba(196,175,240,.65);text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px;font-weight:700">Overall Score</div>'+
+        '<div style="font-size:54px;font-weight:800;color:#fff;line-height:1;letter-spacing:-2.5px">66.4</div><div style="font-size:12px;color:rgba(196,175,240,.65);margin-top:4px">out of 100</div></div>'+
+      '<div style="text-align:center"><div style="font-size:10px;color:rgba(196,175,240,.65);text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px;font-weight:700">National Rank</div>'+
+        '<div style="font-size:54px;font-weight:800;color:var(--lp-lavender);line-height:1">#11</div><div style="font-size:12px;color:rgba(196,175,240,.65);margin-top:4px">&#8593; +4 positions</div></div>'+
+      '<div style="text-align:center"><div style="font-size:10px;color:rgba(196,175,240,.65);text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px;font-weight:700">Percentile</div>'+
+        '<div style="font-size:54px;font-weight:800;color:#FCD34D;line-height:1">68th</div><div style="font-size:12px;color:rgba(196,175,240,.65);margin-top:4px">top 32% nationally</div></div>'+
+      '<div style="text-align:center"><div style="font-size:10px;color:rgba(196,175,240,.65);text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px;font-weight:700">Tier</div>'+
+        '<div style="font-size:28px;font-weight:800;color:var(--lp-lavender);margin-top:12px">Advanced</div><div style="font-size:12px;color:rgba(196,175,240,.65);margin-top:4px">Rising badge &#8593;</div></div>'+
+    '</div>'+
+  '</div>'+
+  '<div class="g2">'+
+    '<div class="card"><div class="card-title mb-3">Your institution vs national average</div>'+metricRows+'</div>'+
+    '<div class="card"><div class="card-title mb-3">Role readiness vs benchmark</div>'+roleRows+'</div>'+
+  '</div>';
+};
+
+// ── TPO REPORTS ───────────────────────────────────────────────────
+PAGES.t_reports = function() {
+  var roiData = [
+    ['Avg readiness','52 &rarr; 63','+11pts'],
+    ['Placement ready','22% &rarr; 50%','+28%'],
+    ['Evidence approved','0 &rarr; 18','this month'],
+    ['Assessments done','0 &rarr; 42','6-week trend']
+  ];
+  var roiHTML = '';
+  for (var i=0;i<roiData.length;i++) {
+    var r = roiData[i];
+    roiHTML += '<div><div style="font-size:11px;color:rgba(196,175,240,.65);margin-bottom:4px;font-weight:600">'+r[0]+'</div>'+
+      '<div style="font-size:22px;font-weight:800;color:var(--lp-lavender);letter-spacing:-.3px">'+r[1]+'</div>'+
+      '<div style="font-size:11px;color:rgba(196,175,240,.55)">'+r[2]+'</div></div>';
+  }
+  var depts = [['CSE',74,'ready'],['MBA',80,'ready'],['AI/ML',82,'ready'],['ECE',54,'improving'],['Mech',28,'not-ready']];
+  var deptHTML = '';
+  for (var i=0;i<depts.length;i++) {
+    var d = depts[i];
+    var col = d[2]==='ready'?'var(--ok)':d[2]==='improving'?'var(--amber)':'var(--red)';
+    var colDk = d[2]==='ready'?'var(--ok-d)':d[2]==='improving'?'var(--amber)':'var(--red-d)';
+    deptHTML += '<div style="margin-bottom:10px">'+
+      '<div class="flex justify-between text-xs mb-1"><span style="font-weight:600">'+d[0]+'</span>'+
+        '<span style="color:'+colDk+';font-weight:700">'+d[1]+'/100</span></div>'+
+      '<div class="prog-track prog-md"><div class="prog-fill prog-md" style="width:'+d[1]+'%;background:'+col+'"></div></div>'+
+    '</div>';
+  }
+  var reportTypes = [
+    ['Monthly Placement Readiness','Score trends, top performers, dept breakdown &mdash; for Director review.'],
+    ['NAAC Criterion V','5.1.3, 5.1.4, 5.2.1 metrics mapped to your data &mdash; for auditors.'],
+    ['Skill Gap Intelligence','Cohort-level gap analysis &mdash; for training planning.'],
+    ['At-Risk Intervention Plan','At-risk students + prescribed actions per student.']
+  ];
+  var reportHTML = '';
+  for (var i=0;i<reportTypes.length;i++) {
+    var r = reportTypes[i];
+    reportHTML += '<div class="flex items-center gap-4" style="border:1px solid var(--border);border-radius:var(--r);padding:14px">'+
+      '<div style="flex:1"><div style="font-size:13px;font-weight:600">'+r[0]+'</div><div class="text-xs text-muted mt-1">'+r[1]+'</div></div>'+
+      '<button class="btn-outline btn-sm" onclick="toast(\'Generating '+r[0]+' report…\',\'blue\')">Generate &rarr;</button>'+
+    '</div>';
+  }
+  return '<div class="roi-box mb-4"><div class="roi-title">&#128200; 30-Day ROI &mdash; show to Director &amp; NAAC auditors</div><div class="g4">'+roiHTML+'</div></div>'+
+  '<div class="g2 mb-4">'+
+    '<div class="card"><div class="card-title mb-3">Department readiness</div>'+deptHTML+'</div>'+
+    '<div class="card"><div class="card-title mb-3">Evidence pipeline</div>'+
+      '<div class="g3">'+
+        '<div style="text-align:center;padding:14px;border-radius:var(--r);background:var(--surface);border:1px solid var(--border)"><div style="font-size:26px;font-weight:800;color:var(--amber)">3</div><div style="font-size:11px;color:var(--muted);margin-top:3px;font-weight:600">Pending</div></div>'+
+        '<div style="text-align:center;padding:14px;border-radius:var(--r);background:var(--surface);border:1px solid var(--border)"><div style="font-size:26px;font-weight:800;color:var(--ok-d)">18</div><div style="font-size:11px;color:var(--muted);margin-top:3px;font-weight:600">Approved</div></div>'+
+        '<div style="text-align:center;padding:14px;border-radius:var(--r);background:var(--surface);border:1px solid var(--border)"><div style="font-size:26px;font-weight:800;color:var(--red-d)">2</div><div style="font-size:11px;color:var(--muted);margin-top:3px;font-weight:600">Rejected</div></div>'+
+      '</div>'+
+    '</div>'+
+  '</div>'+
+  '<div class="card"><div class="card-title mb-1">Downloadable reports</div>'+
+    '<div class="card-desc">Generated live from your batch data. Use browser Print &rarr; Save as PDF.</div>'+
+    '<div style="display:grid;gap:10px">'+reportHTML+'</div>'+
+  '</div>';
+};
+
+// ── EMPLOYER DASHBOARD ────────────────────────────────────────────
+PAGES.e_dashboard = function() {
+  var topCandidates = BATCH.filter(function(s){return s.score>=65&&s.verified;}).slice(0,4);
+  var cards = '';
+  for (var i=0;i<topCandidates.length;i++) {
+    var s = topCandidates[i];
+    var skillTags = '';
+    for (var j=0;j<s.skills.length;j++) skillTags += tag(s.skills[j],'tag-def');
+    cards += '<div style="border:1px solid var(--border);border-radius:var(--rl);padding:16px;background:var(--white);transition:all .15s" onmouseover="this.style.borderColor=\'var(--lp-light)\';this.style.boxShadow=\'var(--sh-md)\'" onmouseout="this.style.borderColor=\'var(--border)\';this.style.boxShadow=\'\'">'+
+      '<div class="flex items-center gap-3 mb-3">'+
+        av(s.name)+
+        '<div style="flex:1"><div style="font-size:14px;font-weight:700">'+s.name+'</div><div class="text-xs text-muted">'+s.dept+' &middot; '+s.role+'</div></div>'+
+        '<div style="text-align:right"><div style="font-size:28px;font-weight:800;color:var(--ok-d);letter-spacing:-.5px">'+s.score+'</div><div class="text-xs text-muted">fit score</div></div>'+
+      '</div>'+
+      '<div style="margin-bottom:10px">'+skillTags+'</div>'+
+      '<div class="flex items-center justify-between">'+
+        badge('&#10003; Verified','badge-ready')+
+        '<div style="display:flex;gap:6px">'+
+          '<button class="btn-outline btn-xs" onclick="toast(\'Opening profile for '+s.name+'…\',\'blue\')">View</button>'+
+          '<button class="btn-primary btn-xs" onclick="toast(\''+s.name+' shortlisted &#11088;\',\'green\')">Shortlist &#11088;</button>'+
+        '</div>'+
+      '</div>'+
+    '</div>';
+  }
+  return '<div class="info info-blue mb-4">All candidate scores are computed by the Leapath scoring engine &mdash; not self-reported. Verified badges are institution-approved.</div>'+
+  '<div class="g4 mb-4">'+
+    '<div class="mc"><div class="mc-label">Profiles viewed</div><div class="mc-value">47</div></div>'+
+    '<div class="mc"><div class="mc-label">Shortlisted</div><div class="mc-value" style="color:var(--lp-mid)">12</div></div>'+
+    '<div class="mc"><div class="mc-label">Interviews live</div><div class="mc-value" style="color:var(--lp-deep)">5</div></div>'+
+    '<div class="mc"><div class="mc-label">Offers extended</div><div class="mc-value" style="color:var(--ok-d)">2</div></div>'+
+  '</div>'+
+  '<div class="card">'+
+    '<div class="card-title mb-1">Top matches &mdash; Software Engineer &middot; Score &ge;65 &middot; Verified</div>'+
+    '<div class="card-desc">&Sigma;(min(proficiency/required, 1.0) &times; weight) &times; 100 across 50-role taxonomy</div>'+
+    '<div class="g2">'+cards+'</div>'+
+    '<button class="btn-blue btn-sm mt-4" onclick="go(\'e_candidates\')">Find more candidates &rarr;</button>'+
+  '</div>';
+};
+
+// ── EMPLOYER CANDIDATES ───────────────────────────────────────────
+PAGES.e_candidates = function() {
+  var candidates = BATCH.filter(function(s){return s.score>=55;});
+  var rows = '';
+  for (var i=0;i<candidates.length;i++) {
+    var s = candidates[i];
+    var skillTags = '';
+    for (var j=0;j<Math.min(s.skills.length,2);j++) skillTags += tag(s.skills[j],'tag-def');
+    rows += '<tr>'+
+      '<td>'+
+        '<div class="flex items-center gap-2">'+av(s.name,28)+
+        '<span style="font-weight:500">'+s.name+'</span></div>'+
+      '</td>'+
+      '<td class="text-muted">'+s.dept+'</td>'+
+      '<td>'+s.role+'</td>'+
+      '<td><span style="font-size:16px;font-weight:700;color:'+sc(s.score)+'">'+s.score+'</span></td>'+
+      '<td><span style="font-weight:700;color:'+(s.prob>=.7?'var(--ok-d)':s.prob>=.45?'var(--amber)':'var(--red-d)')+'">'+Math.round(s.prob*100)+'%</span></td>'+
+      '<td>'+skillTags+'</td>'+
+      '<td>'+badge(s.verified?'&#10003;':'&mdash;',s.verified?'badge-ready':'badge-gray')+'</td>'+
+      '<td><div class="flex gap-1">'+
+        '<button class="btn-outline btn-xs" onclick="toast(\'Opening profile for '+s.name+'…\',\'blue\')">View</button>'+
+        '<button class="btn-primary btn-xs" onclick="toast(\''+s.name+' shortlisted!\',\'green\')">+</button>'+
+      '</div></td>'+
+    '</tr>';
+  }
+  return '<div class="card mb-4">'+
+    '<div class="card-title mb-3">Filter candidates</div>'+
+    '<div class="flex gap-3 mb-3" style="flex-wrap:wrap">'+
+      '<select class="form-select" style="width:180px"><option>Any role</option><option>Software Engineer</option><option>Data Analyst</option><option>AI/ML Engineer</option><option>Financial Analyst</option></select>'+
+      '<select class="form-select" style="width:140px"><option>Min score: any</option><option>60+</option><option>70+</option><option>80+</option></select>'+
+      '<select class="form-select" style="width:140px"><option>All</option><option>Verified only</option></select>'+
+      '<button class="btn-blue" onclick="toast(\'Showing '+candidates.length+' matching profiles\',\'blue\')">Search</button>'+
+    '</div>'+
+    '<div class="info info-blue" style="margin-bottom:0">'+candidates.length+' candidates match &middot; Demo University</div>'+
+  '</div>'+
+  '<table class="tbl">'+
+    '<thead><tr><th>Candidate</th><th>Dept</th><th>Target Role</th><th>Score</th><th>Probability</th><th>Skills</th><th>Verified</th><th>Action</th></tr></thead>'+
+    '<tbody>'+rows+'</tbody>'+
+  '</table>';
+};
+
+// ── EMPLOYER PIPELINE ─────────────────────────────────────────────
+PAGES.e_pipeline = function() {
+  var cols = [
+    {label:'Matched',     color:'var(--muted)',     students:[BATCH[0],BATCH[4]]},
+    {label:'Shortlisted', color:'var(--lp-mid)',     students:[BATCH[1],BATCH[5],BATCH[9]]},
+    {label:'Contacted',   color:'var(--lp-light)',   students:[BATCH[2],BATCH[6]]},
+    {label:'Interview',   color:'var(--amber)',      students:[BATCH[3],BATCH[7]]},
+    {label:'Offer',       color:'var(--lp-deep)',    students:[BATCH[10]]},
+    {label:'Hired',       color:'var(--ok-d)',       students:[BATCH[11]]}
+  ];
+  var html = '<div class="info info-blue mb-4">Track candidates through all 6 stages. All actions are logged.</div><div class="kanban">';
+  for (var i=0;i<cols.length;i++) {
+    var col = cols[i];
+    var cards = '';
+    for (var j=0;j<col.students.length;j++) {
+      var s = col.students[j];
+      if (!s) continue;
+      cards += '<div class="k-card">'+
+        '<div class="flex items-center gap-2 mb-1">'+
+          av(s.name,24)+
+          '<div class="k-name" style="font-size:12px">'+s.name+'</div>'+
+        '</div>'+
+        '<div style="font-size:11px;color:var(--muted);margin-bottom:8px">'+s.dept+' &middot; '+s.role+'</div>'+
+        '<div class="flex items-center justify-between mb-2">'+
+          '<div style="font-size:18px;font-weight:700;color:'+sc(s.score)+'">'+s.score+'</div>'+
+          badge(s.verified?'&#10003;':'&mdash;',s.verified?'badge-ready':'badge-gray')+
+        '</div>'+
+        '<div style="display:flex;gap:4px">'+
+          '<button class="btn-outline btn-xs" style="flex:1;font-size:10px" onclick="toast(\'Sending invite to '+s.name+'…\',\'blue\')">&#128197; Interview</button>'+
+          '<button class="btn-primary btn-xs" style="font-size:10px" onclick="toast(\''+s.name+' advanced &#10003;\',\'green\')">&rarr;</button>'+
+        '</div>'+
+      '</div>';
+    }
+    html += '<div class="kol">'+
+      '<div class="kol-head"><span style="color:'+col.color+'">'+col.label+'</span><span class="kol-count">'+col.students.length+'</span></div>'+
+      cards+
+    '</div>';
+  }
+  html += '</div>';
+  return html;
+};
+
+// ── EMPLOYER JOBS ─────────────────────────────────────────────────
+PAGES.e_jobs = function() {
+  var jobs = [
+    {title:'Software Engineer Trainee',   type:'Full-time', location:'Hyderabad', min:65, skills:['Python','DSA','SQL','APIs'],  active:true,  apps:14},
+    {title:'Data Analyst — Supply Chain', type:'Full-time', location:'Bangalore', min:60, skills:['SQL','Python','Power BI'],    active:true,  apps:8},
+    {title:'ML Engineer Intern',          type:'Internship',location:'Pune',      min:70, skills:['ML','Python','TensorFlow'],   active:false, apps:22}
+  ];
+  var cards = '';
+  for (var i=0;i<jobs.length;i++) {
+    var j = jobs[i];
+    var skillTags = '';
+    for (var k=0;k<j.skills.length;k++) skillTags += tag(j.skills[k],'tag-def');
+    cards += '<div class="card">'+
+      '<div class="flex items-start justify-between mb-2">'+
+        '<div><div style="font-size:14px;font-weight:600">'+j.title+'</div>'+
+          '<div class="text-xs text-muted mt-1">'+j.type+' &middot; '+j.location+' &middot; Min score: '+j.min+'</div></div>'+
+        badge(j.active?'Active':'Closed',j.active?'badge-ready':'badge-gray')+
+      '</div>'+
+      '<div style="margin-bottom:10px">'+skillTags+'</div>'+
+      '<div class="flex items-center justify-between">'+
+        '<span class="text-xs text-muted">'+j.apps+' applications</span>'+
+        '<div class="flex gap-2">'+
+          '<button class="btn-outline btn-xs" onclick="go(\'e_candidates\')">View candidates</button>'+
+          '<button class="btn-outline btn-xs" onclick="toast(\'Editing…\',\'blue\')">Edit</button>'+
+        '</div>'+
+      '</div>'+
+    '</div>';
+  }
+  return '<div class="g2 mb-4">'+cards+'</div>'+
+  '<div class="card">'+
+    '<div class="card-title mb-1">Post a new job</div>'+
+    '<div class="card-desc">Posted jobs trigger automatic candidate matching ranked by fit score from the scoring engine.</div>'+
+    '<div class="g2 mb-3">'+
+      '<div class="form-group"><label class="form-label">Job title</label><input type="text" placeholder="e.g. Software Developer Trainee"></div>'+
+      '<div class="form-group"><label class="form-label">Type</label><select class="form-select"><option>Full-time</option><option>Internship</option><option>Contract</option></select></div>'+
+      '<div class="form-group"><label class="form-label">Location</label><input type="text" placeholder="Hyderabad / Remote"></div>'+
+      '<div class="form-group"><label class="form-label">Minimum score</label><input type="number" value="65" min="0" max="100"></div>'+
+    '</div>'+
+    '<div class="form-group"><label class="form-label">Required skills (comma-separated)</label><input type="text" placeholder="Python, SQL, Data Analysis…"></div>'+
+    '<button class="btn-primary" onclick="toast(\'Job posted! Candidate matching running…\',\'green\')">Post Job</button>'+
+  '</div>';
+};
+
+// ══ ASSESSMENT LOGIC ════════════════════════════════════════════
+function startAssessment() {
+  aRole = document.getElementById('aRoleSelect').value;
+  aQs = AQ[aRole] || AQ['Software Engineer'];
+  aStep = 0; aAnswers = {};
+  document.getElementById('aS0').classList.add('hidden');
+  document.getElementById('aS1').classList.remove('hidden');
+  renderQ();
+}
+
+function renderQ() {
+  var q = aQs[aStep];
+  var pct2 = Math.round((aStep+1)/aQs.length*100);
+  var opts = '';
+  for (var i=0;i<q.opts.length;i++) {
+    var sel = aAnswers[aStep]===i;
+    opts += '<div class="q-opt'+(sel?' sel':'')+'" onclick="pickAnswer('+i+')">'+
+      '<div class="q-radio">'+(sel?'<div class="q-radio-dot"></div>':'')+'</div>'+
+      '<div class="q-text">'+q.opts[i]+'</div>'+
+    '</div>';
+  }
+  var answered = aAnswers[aStep] !== undefined;
+  document.getElementById('aS1').innerHTML =
+    '<div style="max-width:640px;margin:0 auto">'+
+    '<div class="flex items-center justify-between text-xs text-muted mb-2"><span style="font-weight:600">Question '+(aStep+1)+' of '+aQs.length+'</span><span style="font-weight:600">'+aRole+'</span></div>'+
+    '<div class="prog-track prog-sm mb-4"><div class="prog-fill prog-sm" style="width:'+pct2+'%;background:var(--lp-gradient)"></div></div>'+
+    '<div class="card"><div style="font-size:16px;font-weight:700;color:var(--ink);margin-bottom:18px;line-height:1.4;letter-spacing:-.1px">'+q.q+'</div>'+opts+'</div>'+
+    '<div class="flex justify-between mt-4">'+
+      '<button class="btn-ghost" onclick="prevQ()" '+(aStep===0?'style="visibility:hidden"':'')+'>&#8592; Back</button>'+
+      '<button class="btn-primary" onclick="nextQ()" '+(answered?'':'disabled style="opacity:.5"')+'>'+
+        (aStep===aQs.length-1?'See my results &rarr;':'Next &rarr;')+
+      '</button>'+
+    '</div>'+
+    '</div>';
+}
+
+function pickAnswer(i) {
+  aAnswers[aStep] = i;
+  renderQ();
+}
+
+function nextQ() {
+  if (aAnswers[aStep] === undefined) return;
+  if (aStep < aQs.length-1) { aStep++; renderQ(); }
+  else { showResults(); }
+}
+
+function prevQ() {
+  if (aStep > 0) { aStep--; renderQ(); }
+}
+
+function showResults() {
+  var total = 0;
+  for (var i=0;i<aQs.length;i++) total += (aAnswers[i]||0)+1; // 1..3
+  var score = Math.max(20, Math.min(96, Math.round(total / (aQs.length*3) * 100)));
+  var status = score>=71?'ready':score>=40?'improving':'not-ready';
+  var probPct = Math.max(8, Math.min(94, Math.round(score*.85)));
+
+  var gapRows = '';
+  for (var i=0;i<aQs.length;i++) {
+    var w = (aAnswers[i]||0)+1;
+    if (w < 3) {
+      var sev = w===1?'critical':'moderate';
+      gapRows += '<div class="flex items-center gap-3 border-b" style="padding:9px 0">'+
+        '<div style="width:8px;height:8px;border-radius:50%;background:'+(w===1?'var(--red)':'var(--amber)')+';flex-shrink:0"></div>'+
+        '<div style="flex:1;font-size:13px">'+aQs[i].skill+'</div>'+
+        badge(sev, w===1?'badge-not-ready':'badge-improving')+
+      '</div>';
+    }
+  }
+  if (!gapRows) gapRows = '<div class="text-center text-muted" style="padding:20px">No gaps &mdash; excellent score! &#127881;</div>';
+
+  document.getElementById('aS1').classList.add('hidden');
+  document.getElementById('aS2').classList.remove('hidden');
+  document.getElementById('aS2').innerHTML =
+    '<div style="max-width:640px;margin:0 auto">'+
+    '<div class="card" style="text-align:center;padding:32px;margin-bottom:16px">'+
+      '<div style="font-size:11px;color:var(--lp-mid);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px;font-weight:700">&#127881; Placement Readiness Score &mdash; '+aRole+'</div>'+
+      '<div style="font-size:88px;font-weight:800;line-height:1;letter-spacing:-4px;color:'+sc(score)+'">'+score+'<span style="font-size:28px;color:var(--subtle);font-weight:600">/100</span></div>'+
+      '<div style="margin-top:12px">'+badge(bt(status),bc(status))+'</div>'+
+      '<div class="g3 mt-4" style="text-align:left">'+
+        '<div style="background:var(--surface);border-radius:var(--r);padding:12px;border:1px solid var(--border)">'+
+          '<div style="font-size:11px;color:var(--muted);margin-bottom:3px;font-weight:600">Placement Probability</div>'+
+          '<div style="font-size:22px;font-weight:800;color:'+(score>=70?'var(--ok-d)':score>=45?'var(--amber)':'var(--red-d)')+';letter-spacing:-.3px">'+probPct+'%</div></div>'+
+        '<div style="background:var(--surface);border-radius:var(--r);padding:12px;border:1px solid var(--border)">'+
+          '<div style="font-size:11px;color:var(--muted);margin-bottom:3px;font-weight:600">Gaps to close</div>'+
+          '<div style="font-size:22px;font-weight:800;color:var(--ink);letter-spacing:-.3px">'+aQs.filter(function(_,i){return (aAnswers[i]||0)<2;}).length+'</div></div>'+
+        '<div style="background:var(--lp-tint);border-radius:var(--r);padding:12px;border:1px solid var(--lp-tint-bd)">'+
+          '<div style="font-size:11px;color:var(--lp-deep);margin-bottom:3px;font-weight:600">Next step</div>'+
+          '<div style="font-size:12px;font-weight:700;color:var(--lp-deep)">Start learning path &rarr;</div></div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="g2">'+
+      '<div class="card"><div class="card-title mb-3">Skill gaps to close</div>'+gapRows+'</div>'+
+      '<div class="card"><div class="card-title mb-3">What happens next</div>'+
+        '<div class="border-b" style="padding:9px 0"><div style="font-size:13px;font-weight:600;color:var(--ok-d)">&#10003; Score updated</div><div class="text-xs text-muted mt-1">Dashboard now shows your new role fit scores</div></div>'+
+        '<div class="border-b" style="padding:9px 0"><div style="font-size:13px;font-weight:600;color:var(--ok-d)">&#10003; Gaps logged</div><div class="text-xs text-muted mt-1">Learning path regenerated from your gaps</div></div>'+
+        '<div style="padding:9px 0"><div style="font-size:13px;font-weight:600;color:var(--ok-d)">&#10003; Courses unlocked</div><div class="text-xs text-muted mt-1">3 courses queued based on your biggest gaps</div></div>'+
+        '<div class="flex gap-2 mt-4">'+
+          '<button class="btn-grad btn-sm" onclick="go(\'s_dashboard\')">View Dashboard &rarr;</button>'+
+          '<button class="btn-outline btn-sm" onclick="go(\'s_learning\')">Learning Path &rarr;</button>'+
+        '</div>'+
+      '</div>'+
+    '</div>'+
+    '</div>';
+  toast('Assessment complete! Score: '+score, 'green');
+}
+
+// ══ PROFILE BUILDER ════════════════════════════════════════════
+function renderProfileStep() {
+  var body = document.getElementById('pbBody');
+  if (!body) return;
+
+  // Update step nav classes
+  var navItems = document.querySelectorAll('.pb-step');
+  for (var i=0;i<navItems.length;i++) {
+    navItems[i].classList.remove('active','done');
+    if (i < profileStep) navItems[i].classList.add('done');
+    else if (i === profileStep) navItems[i].classList.add('active');
+    var icon = navItems[i].querySelector('.pb-step-icon');
+    if (icon) icon.textContent = i < profileStep ? '✓' : String(i+1);
+  }
+
+  var html = '';
+  if (profileStep===0) {
+    html = '<h3 style="margin-bottom:4px">Basic information</h3>'+
+      '<p style="font-size:12px;color:var(--muted);margin-bottom:16px">Auto-filled from your institution record.</p>'+
+      '<div class="g2">'+
+        '<div class="form-group"><label class="form-label">Full name</label><input type="text" value="'+S.name+'"></div>'+
+        '<div class="form-group"><label class="form-label">Department</label><input type="text" value="'+S.dept+'"></div>'+
+        '<div class="form-group"><label class="form-label">Target role</label>'+
+          '<select class="form-select"><option>Software Engineer</option><option>Data Analyst</option><option>Marketing Manager</option></select></div>'+
+        '<div class="form-group"><label class="form-label">Graduation year</label><input type="text" value="2026"></div>'+
+      '</div>'+
+      '<button class="btn-primary" onclick="profileStep=1;renderProfileStep();toast(\'Saved &#10003;\',\'green\')">Save &amp; Continue &rarr;</button>';
+  } else if (profileStep===1) {
+    var skillsHTML = '';
+    for (var i=0;i<S.skills.length;i++) {
+      var sk = S.skills[i];
+      skillsHTML += '<span class="tag '+(sk.ok?'tag-ok':'tag-def')+'">'+(sk.ok?'&#10003; ':'')+sk.name+' <span style="color:var(--muted);margin-left:4px">'+sk.score+'</span></span>';
+    }
+    html = '<h3 style="margin-bottom:4px">Skills</h3>'+
+      '<p style="font-size:12px;color:var(--muted);margin-bottom:16px">Skills from your assessment are pre-filled with proficiency scores.</p>'+
+      '<div style="margin-bottom:14px">'+skillsHTML+'</div>'+
+      '<div class="flex gap-2 mb-4">'+
+        '<input type="text" id="newSkillInp" placeholder="Add a skill and press Enter" onkeydown="if(event.key===\'Enter\')addSkill()">'+
+        '<button class="btn-outline btn-sm" onclick="addSkill()">Add</button>'+
+      '</div>'+
+      '<button class="btn-primary" onclick="profileStep=2;renderProfileStep();toast(\'Skills saved &#10003;\',\'green\')">Save &amp; Continue &rarr;</button>';
+  } else if (profileStep===2) {
+    var projHTML = '';
+    for (var i=0;i<S.projects.length;i++) {
+      var p = S.projects[i];
+      projHTML += '<div style="border:1px solid var(--border);border-radius:var(--r);padding:14px;margin-bottom:10px">'+
+        '<div class="flex justify-between items-center mb-2"><span style="font-weight:600;font-size:13px">Project '+(i+1)+'</span><button class="btn-outline btn-xs">Remove</button></div>'+
+        '<div class="g2">'+
+          '<div class="form-group"><label class="form-label">Title</label><input type="text" value="'+p.title+'"></div>'+
+          '<div class="form-group"><label class="form-label">GitHub / Link</label><input type="url" value="'+p.link+'"></div>'+
+        '</div>'+
+        '<div class="form-group"><label class="form-label">Tech stack</label><input type="text" value="'+p.tech+'"></div>'+
+      '</div>';
+    }
+    html = '<h3 style="margin-bottom:4px">Projects</h3>'+
+      '<p style="font-size:12px;color:var(--muted);margin-bottom:16px">Include GitHub links &mdash; TPO can rate complexity and relevance.</p>'+
+      projHTML+
+      '<button class="btn-outline btn-sm mb-4" onclick="toast(\'Add project form opened\',\'blue\')">+ Add project</button><br>'+
+      '<button class="btn-primary" onclick="profileStep=3;renderProfileStep();toast(\'Projects saved &#10003;\',\'green\')">Save &amp; Continue &rarr;</button>';
+  } else if (profileStep===3) {
+    var certHTML = '';
+    for (var i=0;i<S.certs.length;i++) {
+      certHTML += '<div class="flex items-center gap-3 border-b" style="padding:10px 0">'+
+        '<span style="font-size:16px">&#127885;</span>'+
+        '<span style="flex:1;font-size:13px">'+S.certs[i]+'</span>'+
+        '<button class="btn-outline btn-xs">Remove</button>'+
+      '</div>';
+    }
+    html = '<h3 style="margin-bottom:4px">Certifications</h3>'+
+      '<p style="font-size:12px;color:var(--muted);margin-bottom:16px">Verified ones appear with a badge on your public profile.</p>'+
+      certHTML+
+      '<div class="flex gap-2 mt-4 mb-4"><input type="text" placeholder="Google Data Analytics &mdash; Coursera 2025"><button class="btn-outline btn-sm" onclick="toast(\'Cert added\',\'green\')">Add</button></div>'+
+      '<button class="btn-primary" onclick="profileStep=4;renderProfileStep();toast(\'Certs saved &#10003;\',\'green\')">Save &amp; Continue &rarr;</button>';
+  } else {
+    var evHTML = '';
+    for (var i=0;i<S.evidence.length;i++) {
+      var e = S.evidence[i];
+      evHTML += '<div class="flex items-center gap-3 border-b" style="padding:10px 0">'+
+        '<span style="font-size:16px">&#128196;</span>'+
+        '<div style="flex:1"><div style="font-size:13px;font-weight:500">'+e.title+'</div><div class="text-xs text-muted">'+e.type+'</div></div>'+
+        badge(e.status==='approved'?'&#10003; Approved':'&#9203; Pending',e.status==='approved'?'badge-ready':'badge-improving')+
+      '</div>';
+    }
+    html = '<h3 style="margin-bottom:4px">Evidence uploads</h3>'+
+      '<p style="font-size:12px;color:var(--muted);margin-bottom:16px">Upload proof so the TPO can verify and issue badges.</p>'+
+      evHTML+
+      '<div class="info info-green mt-4">Profile '+S.completion+'% complete.</div>'+
+      '<button class="btn-primary mt-3" onclick="go(\'s_public\')">Preview Public Profile &rarr;</button>';
+  }
+  body.innerHTML = html;
+}
+
+function addSkill() {
+  var inp = document.getElementById('newSkillInp');
+  if (inp && inp.value.trim()) {
+    S.skills.push({name:inp.value.trim(), score:50, required:60, ok:false});
+    inp.value = '';
+    renderProfileStep();
+    toast('Skill added', 'green');
+  }
+}
+
+function approveEv(btn, name) {
+  var card = btn.closest('.vq-card');
+  card.style.opacity = '0.4';
+  card.style.pointerEvents = 'none';
+  toast('&#10003; Approved! Verified badge issued to '+name+'.', 'green');
+}
+
+function markDone(i) {
+  S.learning[i].done = true;
+  if (i+1 < S.learning.length) S.learning[i+1].locked = false;
+  go('s_learning');
+  toast('Course complete! Next step unlocked.', 'green');
+}
+
+// ══ INIT ════════════════════════════════════════════════════════
+renderNav();
+go('login');
+</script>
+</body>
+</html>
